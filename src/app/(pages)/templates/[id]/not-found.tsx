@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowLeft, FileQuestion, Plus } from "lucide-react";
-import { Button } from "@/components/ui/button";
 
 export default function TemplateNotFound() {
   return (
@@ -17,23 +16,20 @@ export default function TemplateNotFound() {
           </p>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <Button
-            nativeButton={false}
-            render={<Link href="/templates" />}
-            className="gap-1.5"
+          <Link
+            href="/templates"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <ArrowLeft className="size-4" />
             Browse Templates
-          </Button>
-          <Button
-            variant="outline"
-            nativeButton={false}
-            render={<Link href="/templates/blank" />}
-            className="gap-1.5"
+          </Link>
+          <Link
+            href="/templates/blank"
+            className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg border border-border bg-background px-4 text-sm font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Plus className="size-4" />
             Blank Canvas
-          </Button>
+          </Link>
         </div>
       </div>
     </div>

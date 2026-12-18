@@ -8,6 +8,7 @@ import { loadLayout } from '@/lib/pdf/storage';
 import type { PDFDocumentNode, PDFDataContext } from '@/lib/pdf/types';
 import { downloadXML } from '@/lib/pdf/xml-export';
 import TemplateSelector from './TemplateSelector';
+import { PDFPreviewErrorBoundary } from './PDFPreviewErrorBoundary';
 import { ThemeToggle } from '@/components/ThemeToggle';
 
 const EditorPaneFallback = () => (
@@ -403,22 +404,26 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
             </ResizablePanel>
             <ResizableHandle withHandle />
             <ResizablePanel defaultSize="38%" minSize="25%">
-              <PDFPreview
-                schema={schema}
-                data={data}
-                filename={`${selectedTemplate || 'document'}.pdf`}
-              />
+              <PDFPreviewErrorBoundary onOpenCode={() => handleTabChange('code')}>
+                <PDFPreview
+                  schema={schema}
+                  data={data}
+                  filename={`${selectedTemplate || 'document'}.pdf`}
+                />
+              </PDFPreviewErrorBoundary>
             </ResizablePanel>
           </ResizablePanelGroup>
         )}
 
 
         {editorTab === 'visual' && (
-          <PDFPreview
-            schema={schema}
-            data={data}
-            filename={`${selectedTemplate || 'document'}.pdf`}
-          />
+          <PDFPreviewErrorBoundary onOpenCode={() => handleTabChange('code')}>
+            <PDFPreview
+              schema={schema}
+              data={data}
+              filename={`${selectedTemplate || 'document'}.pdf`}
+            />
+          </PDFPreviewErrorBoundary>
         )}
 
         {editorTab === 'code' && (
@@ -457,11 +462,13 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
 
             {/* Preview */}
             <ResizablePanel defaultSize="50%" minSize="40%">
-              <PDFPreview
-                schema={schema}
-                data={data}
-                filename={`${selectedTemplate || 'document'}.pdf`}
-              />
+              <PDFPreviewErrorBoundary>
+                <PDFPreview
+                  schema={schema}
+                  data={data}
+                  filename={`${selectedTemplate || 'document'}.pdf`}
+                />
+              </PDFPreviewErrorBoundary>
             </ResizablePanel>
           </ResizablePanelGroup>
         )}
