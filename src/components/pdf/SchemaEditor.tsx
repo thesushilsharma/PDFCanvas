@@ -3,13 +3,14 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { PDFDocumentNode, PDFDataContext } from '@/lib/pdf/types';
-import { FileJson, Database, Settings } from 'lucide-react';
+import { FileJson, Database, Settings, ChevronLeft } from 'lucide-react';
 
 interface SchemaEditorProps {
   schema: PDFDocumentNode;
   data: PDFDataContext;
   onSchemaChange: (schema: PDFDocumentNode) => void;
   onDataChange: (data: PDFDataContext) => void;
+  onCollapse?: () => void;
 }
 
 export const SchemaEditor: React.FC<SchemaEditorProps> = ({
@@ -17,6 +18,7 @@ export const SchemaEditor: React.FC<SchemaEditorProps> = ({
   data,
   onSchemaChange,
   onDataChange,
+  onCollapse,
 }) => {
   const handleSchemaEdit = (value: string) => {
     try {
@@ -39,8 +41,8 @@ export const SchemaEditor: React.FC<SchemaEditorProps> = ({
   return (
     <div className="h-full flex flex-col bg-card border-r border-border">
       <Tabs defaultValue="schema" className="flex-1 flex flex-col">
-        <div className="px-4 pt-4 pb-2 border-b border-border">
-          <TabsList className="grid w-full grid-cols-3 h-9">
+        <div className="px-4 pt-4 pb-2 border-b border-border flex items-center gap-2">
+          <TabsList className="grid flex-1 grid-cols-3 h-9">
             <TabsTrigger value="schema" className="text-xs gap-1.5">
               <FileJson className="h-3.5 w-3.5" />
               Schema
@@ -54,6 +56,17 @@ export const SchemaEditor: React.FC<SchemaEditorProps> = ({
               Settings
             </TabsTrigger>
           </TabsList>
+          {onCollapse && (
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={onCollapse}
+              aria-label="Collapse sidebar"
+              className="size-8 shrink-0"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+          )}
         </div>
 
         <TabsContent value="schema" className="flex-1 m-0 p-0">

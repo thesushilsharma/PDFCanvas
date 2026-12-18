@@ -33,15 +33,15 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
         {/* Blank Template */}
         <button
           type="button"
           onClick={onCreateBlank}
-          className="text-left"
+          className="flex h-full text-left cursor-pointer"
           aria-label="Create blank document"
         >
-          <Card className="group cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:scale-[1.02] active:scale-[0.98]">
+          <Card className="group flex h-full w-full flex-col cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:scale-[1.02] active:scale-[0.98]">
             <CardHeader className="pb-3">
               <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">
                 <Plus className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -60,12 +60,12 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
             key={key}
             type="button"
             onClick={() => onSelectTemplate(key as TemplateName)}
-            className="text-left"
+            className="flex h-full text-left cursor-pointer"
             aria-label={`Select ${template.name} template`}
             aria-pressed={selectedTemplate === key}
           >
             <Card
-              className={`group cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] ${
+              className={`group flex h-full w-full flex-col cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] ${
                 selectedTemplate === key
                   ? 'border-primary shadow-lg ring-2 ring-primary/20'
                   : 'hover:border-primary/50'
@@ -86,7 +86,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                   {template.description}
                 </CardDescription>
               </CardHeader>
-              <CardContent className="pt-0">
+              <CardContent className="mt-auto pt-0">
                 <div
                   className={cn(
                     buttonVariants({

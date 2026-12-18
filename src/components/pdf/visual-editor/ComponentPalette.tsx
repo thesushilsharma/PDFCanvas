@@ -58,20 +58,20 @@ const DraggablePaletteItem: React.FC<DraggablePaletteItemProps> = ({
       draggable={enableDragData}
       onDragStart={handleDragStart}
       className={`
-        group flex items-center gap-3 p-3 rounded-lg border border-border 
+        group flex w-full max-w-full min-w-0 items-center gap-2.5 overflow-hidden p-2.5 rounded-lg border border-border 
         bg-card hover:bg-accent/50 cursor-grab active:cursor-grabbing
         transition-all duration-150
         ${isDragging ? 'opacity-50 ring-2 ring-primary' : ''}
       `}
     >
-      <div className="flex items-center justify-center w-8 h-8 rounded-md bg-primary/10 text-primary shrink-0">
+      <div className="flex items-center justify-center size-8 rounded-md bg-primary/10 text-primary shrink-0">
         {iconMap[icon]}
       </div>
       <div className="flex-1 min-w-0">
         <p className="text-sm font-medium truncate">{label}</p>
         <p className="text-xs text-muted-foreground truncate">{description}</p>
       </div>
-      <GripVertical className="h-4 w-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
+      <GripVertical className="h-4 w-4 shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" />
     </div>
   );
 };
@@ -89,8 +89,8 @@ export const ComponentPalette: React.FC<ComponentPaletteProps> = ({ enableDragDa
           Drag components onto the canvas
         </p>
       </div>
-      <ScrollArea className="flex-1">
-        <div className="p-3 space-y-2">
+      <ScrollArea className="flex-1 min-h-0 w-full min-w-0">
+        <div className="grid grid-cols-1 gap-2 w-full min-w-0 p-3">
           {paletteItems.map((item) => (
             <DraggablePaletteItem
               key={item.type}

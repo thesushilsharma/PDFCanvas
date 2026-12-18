@@ -86,7 +86,7 @@ export const PDFPreview: React.FC<PDFPreviewProps> = ({
             <Button 
               size="sm" 
               disabled={loading}
-              className="gap-2"
+              className="h-9 px-3 gap-2"
             >
               <Download className="h-4 w-4" />
               {loading ? 'Generating...' : 'Download PDF'}

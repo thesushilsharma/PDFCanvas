@@ -146,7 +146,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
   const [edgeConnections, setEdgeConnections] = useState<EdgeConnection[]>([]);
   const [selectionRect, setSelectionRect] = useState<SelectionRect | null>(null);
   const [isSelecting, setIsSelecting] = useState(false);
-  const [showMinimap, setShowMinimap] = useState(true);
+  const [showMinimap, setShowMinimap] = useState(false);
   const [customGuides, setCustomGuides] = useState<CustomGuide[]>([]);
 
   // Guide management
@@ -507,17 +507,17 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0 bg-surface-sunken">
         {/* Canvas Header */}
-        <div className="px-4 py-3 border-b border-border bg-card flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <FileText className="h-4 w-4 text-muted-foreground" />
-          <span className="text-sm font-medium">Page 1</span>
-          <span className="text-xs text-muted-foreground">• A4 Portrait</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 text-xs text-muted-foreground">
-            <Grid3X3 className="h-3.5 w-3.5" />
-            <span>{nodes.length} element{nodes.length !== 1 ? 's' : ''}</span>
+        <div className="px-3 py-2 border-b border-border bg-card flex flex-wrap items-center justify-between gap-2 min-w-0">
+          <div className="flex items-center gap-2 min-w-0 whitespace-nowrap">
+            <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
+            <span className="text-sm font-medium">Page 1</span>
+            <span className="hidden 2xl:inline text-xs text-muted-foreground">• A4 Portrait</span>
           </div>
+          <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
+            <div className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Grid3X3 className="h-3.5 w-3.5 shrink-0" />
+              <span className="tabular-nums">{nodes.length} element{nodes.length !== 1 ? 's' : ''}</span>
+            </div>
           <TooltipProvider delay={300}>
             <Tooltip>
               <TooltipTrigger

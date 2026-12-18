@@ -115,7 +115,7 @@
   }
 
   .preview-container {
-    @apply bg-preview-bg p-6 flex items-start justify-center;
+    @apply bg-preview-bg p-4 flex items-start justify-center;
   }
 
   .toolbar-button {

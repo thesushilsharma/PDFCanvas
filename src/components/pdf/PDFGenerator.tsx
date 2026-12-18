@@ -18,7 +18,6 @@ import {
   Eye, 
   Layers,
   ArrowLeft,
-  ChevronLeft,
   ChevronRight,
   MousePointer2,
   Save,
@@ -93,7 +92,7 @@ export const PDFGenerator: React.FC = () => {
       <div className="min-h-screen bg-background">
         {/* Header */}
         <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-          <div className="container mx-auto px-6 py-4">
+          <div className="mx-auto w-full max-w-[1400px] px-8 py-4">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary">
                 <FileText className="h-5 w-5 text-primary-foreground" />
@@ -109,7 +108,7 @@ export const PDFGenerator: React.FC = () => {
         </header>
 
         {/* Template Selection */}
-        <main className="container mx-auto py-8">
+        <main className="mx-auto w-full max-w-[1400px] px-8 py-8">
           <TemplateSelector
             selectedTemplate={selectedTemplate}
             onSelectTemplate={handleSelectTemplate}
@@ -157,13 +156,13 @@ export const PDFGenerator: React.FC = () => {
   return (
     <div className="h-dvh flex flex-col bg-background">
       {/* Editor Header */}
-      <header className="h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-4">
+      <header className="h-14 shrink-0 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-4">
         <div className="flex items-center gap-4">
           <Button 
             variant="ghost" 
             size="sm" 
             onClick={handleBackToTemplates}
-            className="gap-2"
+            className="h-9 px-3 gap-2"
           >
             <ArrowLeft className="h-4 w-4" />
             Templates
@@ -171,7 +170,7 @@ export const PDFGenerator: React.FC = () => {
           <div className="w-px h-6 bg-border" />
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">
+            <span className="text-sm font-medium whitespace-nowrap">
               {selectedTemplate ? templates[selectedTemplate].name : 'New Document'}
             </span>
           </div>
@@ -179,15 +178,15 @@ export const PDFGenerator: React.FC = () => {
 
         <Tabs value={editorTab} onValueChange={(v) => setEditorTab(v as EditorTab)}>
           <TabsList className="h-8">
-            <TabsTrigger value="dragdrop" className="text-xs gap-1.5 px-3">
+            <TabsTrigger value="dragdrop" className="flex-none text-xs gap-1.5 px-3">
               <MousePointer2 className="h-3.5 w-3.5" />
               Drag & Drop
             </TabsTrigger>
-            <TabsTrigger value="visual" className="text-xs gap-1.5 px-3">
+            <TabsTrigger value="visual" className="flex-none text-xs gap-1.5 px-3">
               <Eye className="h-3.5 w-3.5" />
               Preview
             </TabsTrigger>
-            <TabsTrigger value="code" className="text-xs gap-1.5 px-3">
+            <TabsTrigger value="code" className="flex-none text-xs gap-1.5 px-3">
               <Code className="h-3.5 w-3.5" />
               Code
             </TabsTrigger>
@@ -195,15 +194,15 @@ export const PDFGenerator: React.FC = () => {
         </Tabs>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setSaveDialogOpen(true)} className="gap-1.5">
+          <Button variant="outline" size="sm" onClick={() => setSaveDialogOpen(true)} className="h-9 px-3 gap-1.5">
             <Save className="h-3.5 w-3.5" />
             Save
           </Button>
-          <Button variant="outline" size="sm" onClick={() => setLoadDialogOpen(true)} className="gap-1.5">
+          <Button variant="outline" size="sm" onClick={() => setLoadDialogOpen(true)} className="h-9 px-3 gap-1.5">
             <FolderOpen className="h-3.5 w-3.5" />
             Load
           </Button>
-        <Button variant="outline" size="sm" onClick={handleExportXML} className="gap-1.5">
+          <Button variant="outline" size="sm" onClick={handleExportXML} className="h-9 px-3 gap-1.5">
             <FileCode2 className="h-3.5 w-3.5" />
             XML
           </Button>
@@ -237,9 +236,9 @@ export const PDFGenerator: React.FC = () => {
           <ResizablePanelGroup direction="horizontal">
             {/* Sidebar */}
             <ResizablePanel 
-              defaultSize={sidebarCollapsed ? "4%" : "30%"}
+              defaultSize={sidebarCollapsed ? "4%" : "50%"}
               minSize={sidebarCollapsed ? "3%" : "20%"}
-              maxSize={sidebarCollapsed ? "5%" : "50%"}
+              maxSize={sidebarCollapsed ? "5%" : "60%"}
               className="relative"
             >
               {sidebarCollapsed ? (
@@ -248,35 +247,27 @@ export const PDFGenerator: React.FC = () => {
                     variant="ghost"
                     size="sm"
                     onClick={() => setSidebarCollapsed(false)}
+                    aria-label="Expand sidebar"
                     className="h-full w-full rounded-none"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </Button>
                 </div>
               ) : (
-                <>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => setSidebarCollapsed(true)}
-                    className="absolute top-2 right-2 z-10 h-6 w-6"
-                  >
-                    <ChevronLeft className="h-3 w-3" />
-                  </Button>
-                  <SchemaEditor
-                    schema={schema}
-                    data={data}
-                    onSchemaChange={setSchema}
-                    onDataChange={setData}
-                  />
-                </>
+                <SchemaEditor
+                  schema={schema}
+                  data={data}
+                  onSchemaChange={setSchema}
+                  onDataChange={setData}
+                  onCollapse={() => setSidebarCollapsed(true)}
+                />
               )}
             </ResizablePanel>
 
             <ResizableHandle withHandle />
 
             {/* Preview */}
-            <ResizablePanel defaultSize="70%" minSize="40%">
+            <ResizablePanel defaultSize="50%" minSize="40%">
               <PDFPreview
                 schema={schema}
                 data={data}

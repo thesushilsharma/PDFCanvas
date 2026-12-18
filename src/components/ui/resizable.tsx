@@ -1,3 +1,4 @@
+import { GripVertical } from "lucide-react";
 import type * as React from "react";
 
 import { Group, Panel, Separator } from "react-resizable-panels";
@@ -45,7 +46,9 @@ function ResizableHandle({
       {...props}
     >
       {withHandle && (
-        <div className="bg-border z-10 flex h-6 w-1 shrink-0 rounded-lg" />
+        <div className="bg-border z-10 flex h-4 w-3 shrink-0 items-center justify-center rounded-sm border">
+          <GripVertical className="size-2.5" />
+        </div>
       )}
     </Separator>
   );
