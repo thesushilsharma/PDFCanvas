@@ -503,9 +503,9 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
   }, [selectedNodeIds, onDuplicateNode]);
 
   return (
-    <div className="h-full flex">
+    <div className="h-full flex relative min-w-0 overflow-hidden">
       {/* Main Content Area */}
-      <div className="flex-1 flex flex-col bg-surface-sunken">
+      <div className="flex-1 flex flex-col min-w-0 bg-surface-sunken">
         {/* Canvas Header */}
         <div className="px-4 py-3 border-b border-border bg-card flex items-center justify-between">
         <div className="flex items-center gap-2">
@@ -518,32 +518,38 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
             <Grid3X3 className="h-3.5 w-3.5" />
             <span>{nodes.length} element{nodes.length !== 1 ? 's' : ''}</span>
           </div>
-          <TooltipProvider delayDuration={300}>
+          <TooltipProvider delay={300}>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant={showMinimap ? "secondary" : "ghost"}
-                  size="icon"
-                  className="h-7 w-7"
-                  onClick={() => setShowMinimap(!showMinimap)}
-                >
-                  <Map className="h-4 w-4" />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant={showMinimap ? "secondary" : "ghost"}
+                    size="icon"
+                    className="h-7 w-7"
+                    aria-label="Toggle minimap"
+                    onClick={() => setShowMinimap(!showMinimap)}
+                  />
+                }
+              >
+                <Map className="h-4 w-4" />
               </TooltipTrigger>
               <TooltipContent side="bottom">
                 <p>Toggle minimap</p>
               </TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button
-                  variant={showLayersPanel ? "secondary" : "ghost"}
-                  size="icon"
-                  className="h-7 w-7"
-                  onClick={onToggleLayersPanel}
-                >
-                  <Layers className="h-4 w-4" />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant={showLayersPanel ? "secondary" : "ghost"}
+                    size="icon"
+                    className="h-7 w-7"
+                    aria-label="Toggle layers panel"
+                    onClick={onToggleLayersPanel}
+                  />
+                }
+              >
+                <Layers className="h-4 w-4" />
               </TooltipTrigger>
               <TooltipContent side="bottom">
                 <p>Toggle layers panel</p>
@@ -555,9 +561,9 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
       </div>
 
       {/* Canvas Area with Rulers */}
-      <ScrollArea className="flex-1">
-        <div className="p-6 flex justify-center" style={{ minWidth: A4_WIDTH * zoom + 100 }}>
-          <div className="relative" style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}>
+      <ScrollArea className="flex-1 w-full min-w-0">
+        <div className="p-6 flex justify-center min-w-full">
+          <div className="relative shrink-0" style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}>
             {/* Interactive Rulers */}
             {showRulers && (
               <>

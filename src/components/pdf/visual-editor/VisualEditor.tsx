@@ -888,20 +888,23 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
         {/* Toolbar */}
         <div className="h-10 px-3 border-b border-border bg-card flex items-center justify-between shrink-0">
           <div className="flex items-center gap-2">
-            <TooltipProvider delayDuration={300}>
+            <TooltipProvider delay={300}>
               {/* Undo/Redo */}
               <div className="flex items-center gap-1">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={undo}
-                      disabled={!canUndo}
-                    >
-                      <Undo2 className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Undo"
+                        onClick={undo}
+                        disabled={!canUndo}
+                      />
+                    }
+                  >
+                    <Undo2 className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Undo"
@@ -911,16 +914,19 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 </Tooltip>
 
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={redo}
-                      disabled={!canRedo}
-                    >
-                      <Redo2 className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Redo"
+                        onClick={redo}
+                        disabled={!canRedo}
+                      />
+                    }
+                  >
+                    <Redo2 className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Redo"
@@ -935,16 +941,19 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
               {/* Copy/Paste */}
               <div className="flex items-center gap-1">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={() => selectedNode && handleCopyNode(selectedNode)}
-                      disabled={!selectedNode}
-                    >
-                      <Copy className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Copy"
+                        onClick={() => selectedNode && handleCopyNode(selectedNode)}
+                        disabled={!selectedNode}
+                      />
+                    }
+                  >
+                    <Copy className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Copy"
@@ -955,16 +964,19 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 </Tooltip>
 
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={handlePasteNode}
-                      disabled={!hasClipboard}
-                    >
-                      <ClipboardPaste className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Paste"
+                        onClick={handlePasteNode}
+                        disabled={!hasClipboard}
+                      />
+                    }
+                  >
+                    <ClipboardPaste className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Paste"
@@ -980,16 +992,19 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
               {/* Group/Ungroup */}
               <div className="flex items-center gap-1">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={handleGroupNodes}
-                      disabled={selectedNodeIds.size < 2}
-                    >
-                      <Group className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Group"
+                        onClick={handleGroupNodes}
+                        disabled={selectedNodeIds.size < 2}
+                      />
+                    }
+                  >
+                    <Group className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Group"
@@ -1000,16 +1015,19 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 </Tooltip>
 
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={() => selectedNodeId && handleUngroupNodes(selectedNodeId)}
-                      disabled={!canUngroup}
-                    >
-                      <Ungroup className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Ungroup"
+                        onClick={() => selectedNodeId && handleUngroupNodes(selectedNodeId)}
+                        disabled={!canUngroup}
+                      />
+                    }
+                  >
+                    <Ungroup className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Ungroup"
@@ -1025,16 +1043,19 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
               {/* Style & Distribution */}
               <div className="flex items-center gap-1">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant={hasStyle ? "secondary" : "ghost"}
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={handleCopyStyle}
-                      disabled={!selectedNode}
-                    >
-                      <Paintbrush className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant={hasStyle ? "secondary" : "ghost"}
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Copy Style"
+                        onClick={handleCopyStyle}
+                        disabled={!selectedNode}
+                      />
+                    }
+                  >
+                    <Paintbrush className="h-4 w-4" />
                   </TooltipTrigger>
                   <ContextualTooltip
                     label="Copy Style"
@@ -1056,15 +1077,18 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
               {/* Panels */}
               <div className="flex items-center gap-1">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant={showHistoryPanel ? "secondary" : "ghost"}
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={() => setShowHistoryPanel(!showHistoryPanel)}
-                    >
-                      <History className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant={showHistoryPanel ? "secondary" : "ghost"}
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="History Panel"
+                        onClick={() => setShowHistoryPanel(!showHistoryPanel)}
+                      />
+                    }
+                  >
+                    <History className="h-4 w-4" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
                     <p>History Panel</p>
@@ -1072,15 +1096,18 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 </Tooltip>
 
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Button
-                      variant={showStylePresets ? "secondary" : "ghost"}
-                      size="icon"
-                      className="h-7 w-7"
-                      onClick={() => setShowStylePresets(!showStylePresets)}
-                    >
-                      <Palette className="h-4 w-4" />
-                    </Button>
+                  <TooltipTrigger
+                    render={
+                      <Button
+                        variant={showStylePresets ? "secondary" : "ghost"}
+                        size="icon"
+                        className="h-7 w-7"
+                        aria-label="Style Presets"
+                        onClick={() => setShowStylePresets(!showStylePresets)}
+                      />
+                    }
+                  >
+                    <Palette className="h-4 w-4" />
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
                     <p>Style Presets</p>
@@ -1091,20 +1118,22 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
           </div>
 
           <div className="flex items-center gap-2">
-            <TooltipProvider delayDuration={300}>
+            <TooltipProvider delay={300}>
               {/* Canvas Mode */}
               <div className="flex items-center gap-1">
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Toggle
-                      pressed={canvasMode === 'flow'}
-                      onPressedChange={() => setCanvasMode('flow')}
-                      size="sm"
-                      className="h-7 px-2 gap-1"
-                    >
-                      <LayoutList className="h-3.5 w-3.5" />
-                      <span className="text-xs">Flow</span>
-                    </Toggle>
+                  <TooltipTrigger
+                    render={
+                      <Toggle
+                        pressed={canvasMode === 'flow'}
+                        onPressedChange={() => setCanvasMode('flow')}
+                        size="sm"
+                        className="h-7 px-2 gap-1"
+                      />
+                    }
+                  >
+                    <LayoutList className="h-3.5 w-3.5" />
+                    <span className="text-xs">Flow</span>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
                     <p>Flow layout (vertical stacking)</p>
@@ -1112,16 +1141,18 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 </Tooltip>
 
                 <Tooltip>
-                  <TooltipTrigger asChild>
-                    <Toggle
-                      pressed={canvasMode === 'freeform'}
-                      onPressedChange={() => setCanvasMode('freeform')}
-                      size="sm"
-                      className="h-7 px-2 gap-1"
-                    >
-                      <Move className="h-3.5 w-3.5" />
-                      <span className="text-xs">Freeform</span>
-                    </Toggle>
+                  <TooltipTrigger
+                    render={
+                      <Toggle
+                        pressed={canvasMode === 'freeform'}
+                        onPressedChange={() => setCanvasMode('freeform')}
+                        size="sm"
+                        className="h-7 px-2 gap-1"
+                      />
+                    }
+                  >
+                    <Move className="h-3.5 w-3.5" />
+                    <span className="text-xs">Freeform</span>
                   </TooltipTrigger>
                   <TooltipContent side="bottom">
                     <p>Absolute positioning</p>
@@ -1136,15 +1167,18 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                   {/* Grid Controls */}
                   <div className="flex items-center gap-1">
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Toggle
-                          pressed={showGrid}
-                          onPressedChange={setShowGrid}
-                          size="sm"
-                          className="h-7 w-7"
-                        >
-                          <Grid3X3 className="h-3.5 w-3.5" />
-                        </Toggle>
+                      <TooltipTrigger
+                        render={
+                          <Toggle
+                            pressed={showGrid}
+                            onPressedChange={setShowGrid}
+                            size="sm"
+                            aria-label="Toggle grid"
+                            className="h-7 w-7"
+                          />
+                        }
+                      >
+                        <Grid3X3 className="h-3.5 w-3.5" />
                       </TooltipTrigger>
                       <TooltipContent side="bottom">
                         <p>Toggle grid ({gridSize}mm)</p>
@@ -1152,15 +1186,18 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                     </Tooltip>
 
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Toggle
-                          pressed={snapEnabled}
-                          onPressedChange={setSnapEnabled}
-                          size="sm"
-                          className="h-7 w-7"
-                        >
-                          <Magnet className="h-3.5 w-3.5" />
-                        </Toggle>
+                      <TooltipTrigger
+                        render={
+                          <Toggle
+                            pressed={snapEnabled}
+                            onPressedChange={setSnapEnabled}
+                            size="sm"
+                            aria-label="Snap to grid"
+                            className="h-7 w-7"
+                          />
+                        }
+                      >
+                        <Magnet className="h-3.5 w-3.5" />
                       </TooltipTrigger>
                       <TooltipContent side="bottom">
                         <p>Snap to grid</p>
@@ -1173,20 +1210,14 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
               <Separator orientation="vertical" className="h-5" />
 
               {/* Keyboard Shortcuts */}
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <KeyboardShortcutsDialog
-                    trigger={
-                      <Button variant="ghost" size="icon" className="h-7 w-7">
-                        <Keyboard className="h-4 w-4" />
-                      </Button>
-                    }
-                  />
-                </TooltipTrigger>
-                <TooltipContent side="bottom">
-                  <p>Keyboard Shortcuts</p>
-                </TooltipContent>
-              </Tooltip>
+              <KeyboardShortcutsDialog
+                tooltip="Keyboard Shortcuts"
+                trigger={
+                  <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Keyboard Shortcuts">
+                    <Keyboard className="h-4 w-4" />
+                  </Button>
+                }
+              />
             </TooltipProvider>
           </div>
         </div>

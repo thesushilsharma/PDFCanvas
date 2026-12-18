@@ -14,6 +14,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
@@ -150,29 +151,35 @@ export const StylePresetsPanel: React.FC<StylePresetsPanelProps> = ({
         <div className="flex items-center gap-1">
           <TooltipProvider>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  className="h-6 w-6" 
-                  onClick={handleImportClick}
-                >
-                  <Upload className="h-3.5 w-3.5" />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-6 w-6"
+                    aria-label="Import presets"
+                    onClick={handleImportClick}
+                  />
+                }
+              >
+                <Upload className="h-3.5 w-3.5" />
               </TooltipTrigger>
               <TooltipContent side="bottom">Import presets</TooltipContent>
             </Tooltip>
             <Tooltip>
-              <TooltipTrigger asChild>
-                <Button 
-                  variant="ghost" 
-                  size="icon" 
-                  className="h-6 w-6" 
-                  onClick={onExportPresets}
-                  disabled={presets.length === 0}
-                >
-                  <Download className="h-3.5 w-3.5" />
-                </Button>
+              <TooltipTrigger
+                render={
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-6 w-6"
+                    aria-label="Export presets"
+                    onClick={onExportPresets}
+                    disabled={presets.length === 0}
+                  />
+                }
+              >
+                <Download className="h-3.5 w-3.5" />
               </TooltipTrigger>
               <TooltipContent side="bottom">Export presets</TooltipContent>
             </Tooltip>
@@ -186,16 +193,18 @@ export const StylePresetsPanel: React.FC<StylePresetsPanelProps> = ({
       {/* Save new preset */}
       <div className="p-3 border-b border-border">
         <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
-          <DialogTrigger asChild>
-            <Button 
-              variant="outline" 
-              size="sm" 
-              className="w-full gap-2"
-              disabled={!selectedNode?.style}
-            >
-              <Plus className="h-4 w-4" />
-              Save Current Style
-            </Button>
+          <DialogTrigger
+            render={
+              <Button
+                variant="outline"
+                size="sm"
+                className="w-full gap-2"
+                disabled={!selectedNode?.style}
+              />
+            }
+          >
+            <Plus className="h-4 w-4" />
+            Save Current Style
           </DialogTrigger>
           <DialogContent className="sm:max-w-md">
             <DialogHeader>
@@ -216,8 +225,8 @@ export const StylePresetsPanel: React.FC<StylePresetsPanelProps> = ({
               )}
             </div>
             <DialogFooter>
-              <DialogClose asChild>
-                <Button variant="outline">Cancel</Button>
+              <DialogClose render={<Button variant="outline" />}>
+                Cancel
               </DialogClose>
               <Button onClick={handleSave} disabled={!newPresetName.trim()}>
                 Save Preset
@@ -267,27 +276,32 @@ export const StylePresetsPanel: React.FC<StylePresetsPanelProps> = ({
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-sm font-medium truncate">{preset.name}</span>
                       <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
-                          >
-                            <MoreHorizontal className="h-3.5 w-3.5" />
-                          </Button>
+                        <DropdownMenuTrigger
+                          render={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Preset actions"
+                              className="h-6 w-6 opacity-0 group-hover:opacity-100 transition-opacity"
+                            />
+                          }
+                        >
+                          <MoreHorizontal className="h-3.5 w-3.5" />
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end">
-                          <DropdownMenuItem onClick={() => startEditing(preset)}>
-                            <Pencil className="mr-2 h-4 w-4" />
-                            Rename
-                          </DropdownMenuItem>
-                          <DropdownMenuItem
-                            onClick={() => onDeletePreset(preset.id)}
-                            className="text-destructive focus:text-destructive"
-                          >
-                            <Trash2 className="mr-2 h-4 w-4" />
-                            Delete
-                          </DropdownMenuItem>
+                          <DropdownMenuGroup>
+                            <DropdownMenuItem onClick={() => startEditing(preset)}>
+                              <Pencil className="mr-2 h-4 w-4" />
+                              Rename
+                            </DropdownMenuItem>
+                            <DropdownMenuItem
+                              onClick={() => onDeletePreset(preset.id)}
+                              variant="destructive"
+                            >
+                              <Trash2 className="mr-2 h-4 w-4" />
+                              Delete
+                            </DropdownMenuItem>
+                          </DropdownMenuGroup>
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>

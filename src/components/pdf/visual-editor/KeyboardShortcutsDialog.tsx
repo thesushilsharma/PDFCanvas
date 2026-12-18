@@ -10,6 +10,11 @@ import { Button } from '@/components/ui/button';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Keyboard } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 
 interface ShortcutItem {
   keys: string[];
@@ -107,19 +112,29 @@ const ShortcutRow: React.FC<{ shortcut: ShortcutItem }> = ({ shortcut }) => (
 );
 
 interface KeyboardShortcutsDialogProps {
-  trigger?: React.ReactNode;
+  trigger?: React.ReactElement;
+  tooltip?: string;
 }
 
-export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = ({ trigger }) => {
+export const KeyboardShortcutsDialog: React.FC<KeyboardShortcutsDialogProps> = ({ trigger, tooltip }) => {
+  const triggerElement = trigger || (
+    <Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Keyboard Shortcuts">
+      <Keyboard className="h-4 w-4" />
+    </Button>
+  );
+
   return (
     <Dialog>
-      <DialogTrigger asChild>
-        {trigger || (
-          <Button variant="ghost" size="icon" className="h-7 w-7">
-            <Keyboard className="h-4 w-4" />
-          </Button>
-        )}
-      </DialogTrigger>
+      {tooltip ? (
+        <Tooltip>
+          <TooltipTrigger render={<DialogTrigger render={triggerElement} />} />
+          <TooltipContent side="bottom">
+            <p>{tooltip}</p>
+          </TooltipContent>
+        </Tooltip>
+      ) : (
+        <DialogTrigger render={triggerElement} />
+      )}
       <DialogContent className="max-w-2xl max-h-[80vh]">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">

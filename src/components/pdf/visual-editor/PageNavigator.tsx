@@ -20,6 +20,7 @@ import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
@@ -118,32 +119,39 @@ const SortablePageTab: React.FC<SortablePageTabProps> = ({
 
       {/* Page Actions Dropdown */}
       <DropdownMenu>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="ghost"
-            size="icon"
-            className={cn(
-              'absolute -right-1 -top-1 h-5 w-5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity',
-              'bg-background border shadow-sm hover:bg-muted'
-            )}
-          >
-            <MoreHorizontal className="h-3 w-3" />
-          </Button>
+        <DropdownMenuTrigger
+          render={
+            <Button
+              variant="ghost"
+              size="icon"
+              aria-label="Page actions"
+              className={cn(
+                'absolute -right-1 -top-1 h-5 w-5 rounded-full opacity-0 group-hover:opacity-100 transition-opacity',
+                'bg-background border shadow-sm hover:bg-muted'
+              )}
+            />
+          }
+        >
+          <MoreHorizontal className="h-3 w-3" />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="start" className="w-40">
-          <DropdownMenuItem onClick={onDuplicate}>
-            <Copy className="h-3.5 w-3.5 mr-2" />
-            Duplicate
-          </DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuItem onClick={onDuplicate}>
+              <Copy className="h-3.5 w-3.5 mr-2" />
+              Duplicate
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            onClick={onDelete}
-            disabled={!canDelete}
-            className="text-destructive focus:text-destructive"
-          >
-            <Trash2 className="h-3.5 w-3.5 mr-2" />
-            Delete
-          </DropdownMenuItem>
+          <DropdownMenuGroup>
+            <DropdownMenuItem
+              onClick={onDelete}
+              disabled={!canDelete}
+              variant="destructive"
+            >
+              <Trash2 className="h-3.5 w-3.5 mr-2" />
+              Delete
+            </DropdownMenuItem>
+          </DropdownMenuGroup>
         </DropdownMenuContent>
       </DropdownMenu>
     </div>
@@ -215,19 +223,22 @@ export const PageNavigator: React.FC<PageNavigatorProps> = ({
 
   return (
     <div className="flex items-center gap-2 px-3 py-2 border-b border-border bg-muted/30">
-      <TooltipProvider delayDuration={300}>
+      <TooltipProvider delay={300}>
         {/* Previous Page */}
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7 shrink-0"
-              onClick={handlePrevPage}
-              disabled={currentPageIndex === 0}
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </Button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7 shrink-0"
+                aria-label="Previous page"
+                onClick={handlePrevPage}
+                disabled={currentPageIndex === 0}
+              />
+            }
+          >
+            <ChevronLeft className="h-4 w-4" />
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <p>Previous page</p>
@@ -282,16 +293,19 @@ export const PageNavigator: React.FC<PageNavigatorProps> = ({
 
         {/* Next Page */}
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7 shrink-0"
-              onClick={handleNextPage}
-              disabled={currentPageIndex === pages.length - 1}
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7 shrink-0"
+                aria-label="Next page"
+                onClick={handleNextPage}
+                disabled={currentPageIndex === pages.length - 1}
+              />
+            }
+          >
+            <ChevronRight className="h-4 w-4" />
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <p>Next page</p>
@@ -300,16 +314,18 @@ export const PageNavigator: React.FC<PageNavigatorProps> = ({
 
         {/* Add Page */}
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-7 px-2 gap-1 shrink-0"
-              onClick={onAddPage}
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span className="text-xs">Add Page</span>
-            </Button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-7 px-2 gap-1 shrink-0"
+                onClick={onAddPage}
+              />
+            }
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span className="text-xs">Add Page</span>
           </TooltipTrigger>
           <TooltipContent side="bottom">
             <p>Add new page</p>

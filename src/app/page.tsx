@@ -36,15 +36,22 @@ export default async function Home() {
         </p>
 
         <div className="mt-10 flex flex-col gap-4 sm:flex-row items-center animate-fade-in [animation-delay:300ms]">
-          <Button size="lg" className="h-12 px-8 text-base shadow-glow hover:scale-105 transition-transform" asChild>
-            <Link href="/templates">
-              Start Creating <ArrowRight className="ml-2 h-4 w-4" />
-            </Link>
+          <Button
+            size="lg"
+            className="h-12 px-8 text-base shadow-glow hover:scale-105 transition-transform"
+            nativeButton={false}
+            render={<Link href="/templates" />}
+          >
+            Start Creating <ArrowRight data-icon="inline-end" />
           </Button>
-          <Button size="lg" variant="ghost" className="h-12 px-8 text-base hover:bg-primary/5" asChild>
-            <Link href="https://github.com/thesushilsharma/PDFCanvas" target="_blank">
-              View on GitHub
-            </Link>
+          <Button
+            size="lg"
+            variant="ghost"
+            className="h-12 px-8 text-base hover:bg-primary/5"
+            nativeButton={false}
+            render={<Link href="https://github.com/thesushilsharma/PDFCanvas" target="_blank" />}
+          >
+            View on GitHub
           </Button>
         </div>
       </section>

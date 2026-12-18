@@ -146,7 +146,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
       
       <ScrollArea className="flex-1">
         <div className="p-2 space-y-1">
-          <TooltipProvider delayDuration={300}>
+          <TooltipProvider delay={300}>
             {reversedNodes.map((node, displayIndex) => {
               const actualIndex = nodes.length - 1 - displayIndex;
               const isSelected = selectedNodeId === node.id;
@@ -185,19 +185,22 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                   {/* Quick Actions */}
                   <div className="flex items-center gap-0.5 opacity-0 group-hover:opacity-100 transition-opacity">
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-5 w-5"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            moveLayerUp(node.id);
-                          }}
-                          disabled={isTop}
-                        >
-                          <ChevronUp className="h-3 w-3" />
-                        </Button>
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-5 w-5"
+                            aria-label="Move layer up"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              moveLayerUp(node.id);
+                            }}
+                            disabled={isTop}
+                          />
+                        }
+                      >
+                        <ChevronUp className="h-3 w-3" />
                       </TooltipTrigger>
                       <TooltipContent side="left">
                         <p>Move up</p>
@@ -205,19 +208,22 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     </Tooltip>
 
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-5 w-5"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            moveLayerDown(node.id);
-                          }}
-                          disabled={isBottom}
-                        >
-                          <ChevronDown className="h-3 w-3" />
-                        </Button>
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-5 w-5"
+                            aria-label="Move layer down"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              moveLayerDown(node.id);
+                            }}
+                            disabled={isBottom}
+                          />
+                        }
+                      >
+                        <ChevronDown className="h-3 w-3" />
                       </TooltipTrigger>
                       <TooltipContent side="left">
                         <p>Move down</p>
@@ -225,22 +231,25 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     </Tooltip>
 
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-5 w-5"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            toggleLock(node.id);
-                          }}
-                        >
-                          {node.locked ? (
-                            <Lock className="h-3 w-3" />
-                          ) : (
-                            <Unlock className="h-3 w-3" />
-                          )}
-                        </Button>
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-5 w-5"
+                            aria-label={node.locked ? 'Unlock layer' : 'Lock layer'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleLock(node.id);
+                            }}
+                          />
+                        }
+                      >
+                        {node.locked ? (
+                          <Lock className="h-3 w-3" />
+                        ) : (
+                          <Unlock className="h-3 w-3" />
+                        )}
                       </TooltipTrigger>
                       <TooltipContent side="left">
                         <p>{node.locked ? 'Unlock' : 'Lock'}</p>
@@ -248,18 +257,21 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     </Tooltip>
 
                     <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-5 w-5 text-destructive"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onDeleteNode(node.id);
-                          }}
-                        >
-                          <Trash2 className="h-3 w-3" />
-                        </Button>
+                      <TooltipTrigger
+                        render={
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-5 w-5 text-destructive"
+                            aria-label="Delete layer"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onDeleteNode(node.id);
+                            }}
+                          />
+                        }
+                      >
+                        <Trash2 className="h-3 w-3" />
                       </TooltipTrigger>
                       <TooltipContent side="left">
                         <p>Delete</p>

@@ -47,18 +47,20 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
 
   return (
     <div className="flex items-center gap-1 bg-card border border-border rounded-lg p-1 shadow-sm">
-      <TooltipProvider delayDuration={300}>
+      <TooltipProvider delay={300}>
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              onClick={zoomOut}
-              disabled={zoom <= minZoom}
-            >
-              <ZoomOut className="h-4 w-4" />
-            </Button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={zoomOut}
+                disabled={zoom <= minZoom}
+              />
+            }
+          >
+            <ZoomOut className="h-4 w-4" />
           </TooltipTrigger>
           <TooltipContent side="top">
             <p>Zoom out</p>
@@ -66,24 +68,29 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
         </Tooltip>
 
         <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              className="h-7 px-2 text-xs font-mono min-w-[52px]"
-            >
-              {zoomPercent}%
-            </Button>
+          <PopoverTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="sm"
+                className="h-7 px-2 text-xs font-mono min-w-[52px]"
+              />
+            }
+          >
+            {zoomPercent}%
           </PopoverTrigger>
           <PopoverContent className="w-48 p-3" side="top">
-            <div className="space-y-3">
+            <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-muted-foreground">Zoom Level</span>
-                <span className="text-xs font-mono">{zoomPercent}%</span>
+                <span className="text-xs font-mono tabular-nums">{zoomPercent}%</span>
               </div>
               <Slider
-                value={[zoom]}
-                onValueChange={([value]) => onZoomChange(value)}
+                value={zoom}
+                onValueChange={(value) => {
+                  const next = Array.isArray(value) ? value[0] : value;
+                  if (typeof next === 'number') onZoomChange(next);
+                }}
                 min={minZoom}
                 max={maxZoom}
                 step={0.05}
@@ -107,16 +114,18 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
         </Popover>
 
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              onClick={zoomIn}
-              disabled={zoom >= maxZoom}
-            >
-              <ZoomIn className="h-4 w-4" />
-            </Button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={zoomIn}
+                disabled={zoom >= maxZoom}
+              />
+            }
+          >
+            <ZoomIn className="h-4 w-4" />
           </TooltipTrigger>
           <TooltipContent side="top">
             <p>Zoom in</p>
@@ -124,15 +133,17 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
         </Tooltip>
 
         <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              onClick={resetZoom}
-            >
-              <Maximize className="h-4 w-4" />
-            </Button>
+          <TooltipTrigger
+            render={
+              <Button
+                variant="ghost"
+                size="icon"
+                className="h-7 w-7"
+                onClick={resetZoom}
+              />
+            }
+          >
+            <Maximize className="h-4 w-4" />
           </TooltipTrigger>
           <TooltipContent side="top">
             <p>Reset to 100%</p>

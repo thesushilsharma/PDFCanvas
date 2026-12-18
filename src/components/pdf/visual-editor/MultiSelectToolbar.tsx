@@ -48,7 +48,7 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
   const canDistribute = selectedNodes.length >= 3;
 
   return (
-    <TooltipProvider delayDuration={200}>
+    <TooltipProvider delay={200}>
       <div
         className="absolute z-50 flex items-center gap-1 p-1.5 bg-card border border-border rounded-lg shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200"
         style={{
@@ -65,15 +65,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
         {/* Alignment buttons */}
         <div className="flex items-center border-r border-border pr-1 mr-1">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onAlign('left')}
-              >
-                <AlignStartHorizontal className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Align Left"
+                  onClick={() => onAlign('left')}
+                />
+              }
+            >
+              <AlignStartHorizontal className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Align Left
@@ -81,15 +84,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onAlign('centerH')}
-              >
-                <AlignCenterHorizontal className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Align Center"
+                  onClick={() => onAlign('centerH')}
+                />
+              }
+            >
+              <AlignCenterHorizontal className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Align Center
@@ -97,15 +103,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onAlign('right')}
-              >
-                <AlignEndHorizontal className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Align Right"
+                  onClick={() => onAlign('right')}
+                />
+              }
+            >
+              <AlignEndHorizontal className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Align Right
@@ -113,15 +122,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onAlign('top')}
-              >
-                <AlignStartVertical className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Align Top"
+                  onClick={() => onAlign('top')}
+                />
+              }
+            >
+              <AlignStartVertical className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Align Top
@@ -129,15 +141,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onAlign('centerV')}
-              >
-                <AlignCenterVertical className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Align Middle"
+                  onClick={() => onAlign('centerV')}
+                />
+              }
+            >
+              <AlignCenterVertical className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Align Middle
@@ -145,15 +160,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onAlign('bottom')}
-              >
-                <AlignEndVertical className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Align Bottom"
+                  onClick={() => onAlign('bottom')}
+                />
+              }
+            >
+              <AlignEndVertical className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Align Bottom
@@ -164,16 +182,19 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
         {/* Distribution buttons */}
         <div className="flex items-center border-r border-border pr-1 mr-1">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onDistribute('horizontal')}
-                disabled={!canDistribute}
-              >
-                <AlignHorizontalSpaceAround className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Distribute Horizontally"
+                  onClick={() => onDistribute('horizontal')}
+                  disabled={!canDistribute}
+                />
+              }
+            >
+              <AlignHorizontalSpaceAround className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Distribute Horizontally
@@ -181,16 +202,19 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={() => onDistribute('vertical')}
-                disabled={!canDistribute}
-              >
-                <AlignVerticalSpaceAround className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Distribute Vertically"
+                  onClick={() => onDistribute('vertical')}
+                  disabled={!canDistribute}
+                />
+              }
+            >
+              <AlignVerticalSpaceAround className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Distribute Vertically
@@ -201,15 +225,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
         {/* Action buttons */}
         <div className="flex items-center gap-0.5">
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={onGroup}
-              >
-                <Group className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Group"
+                  onClick={onGroup}
+                />
+              }
+            >
+              <Group className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Group (Ctrl+G)
@@ -217,15 +244,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={onDuplicate}
-              >
-                <Copy className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Duplicate"
+                  onClick={onDuplicate}
+                />
+              }
+            >
+              <Copy className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Duplicate
@@ -233,15 +263,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7 text-destructive hover:text-destructive"
-                onClick={onDelete}
-              >
-                <Trash2 className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7 text-destructive hover:text-destructive"
+                  aria-label="Delete"
+                  onClick={onDelete}
+                />
+              }
+            >
+              <Trash2 className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Delete
@@ -249,15 +282,18 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
           </Tooltip>
 
           <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-7 w-7"
-                onClick={onClearSelection}
-              >
-                <X className="h-3.5 w-3.5" />
-              </Button>
+            <TooltipTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  aria-label="Clear Selection"
+                  onClick={onClearSelection}
+                />
+              }
+            >
+              <X className="h-3.5 w-3.5" />
             </TooltipTrigger>
             <TooltipContent side="top" className="text-xs">
               Clear Selection

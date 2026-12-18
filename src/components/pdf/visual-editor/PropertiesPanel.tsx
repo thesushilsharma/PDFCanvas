@@ -7,10 +7,26 @@ import { Separator } from '@/components/ui/separator';
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from '@/components/ui/select';
+
+const fontWeightItems = [
+  { label: 'Light', value: 'light' },
+  { label: 'Normal', value: 'normal' },
+  { label: 'Medium', value: 'medium' },
+  { label: 'Semibold', value: 'semibold' },
+  { label: 'Bold', value: 'bold' },
+];
+
+const textAlignItems = [
+  { label: 'Left', value: 'left' },
+  { label: 'Center', value: 'center' },
+  { label: 'Right', value: 'right' },
+  { label: 'Justify', value: 'justify' },
+];
 import { CanvasNode, DraggableNodeType } from './types';
 import { Settings, Palette, Box, Type as TypeIcon, Move } from 'lucide-react';
 import { pixelsToMm } from './GridOverlay';
@@ -82,38 +98,49 @@ export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
                     className="h-8"
                   />
                 </div>
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <Label className="text-xs">Font Weight</Label>
                   <Select
+                    items={fontWeightItems}
                     value={(selectedNode.style?.fontWeight as string) || 'normal'}
-                    onValueChange={(value) => updateStyle('fontWeight', value)}
+                    onValueChange={(value) => {
+                      if (value !== null) updateStyle('fontWeight', value);
+                    }}
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger className="h-8 w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="light">Light</SelectItem>
-                      <SelectItem value="normal">Normal</SelectItem>
-                      <SelectItem value="medium">Medium</SelectItem>
-                      <SelectItem value="semibold">Semibold</SelectItem>
-                      <SelectItem value="bold">Bold</SelectItem>
+                      <SelectGroup>
+                        {fontWeightItems.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="space-y-1.5">
+                <div className="flex flex-col gap-1.5">
                   <Label className="text-xs">Text Align</Label>
                   <Select
+                    items={textAlignItems}
                     value={(selectedNode.style?.textAlign as string) || 'left'}
-                    onValueChange={(value) => updateStyle('textAlign', value)}
+                    onValueChange={(value) => {
+                      if (value !== null) updateStyle('textAlign', value);
+                    }}
                   >
-                    <SelectTrigger className="h-8">
+                    <SelectTrigger className="h-8 w-full">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="left">Left</SelectItem>
-                      <SelectItem value="center">Center</SelectItem>
-                      <SelectItem value="right">Right</SelectItem>
-                      <SelectItem value="justify">Justify</SelectItem>
+                      <SelectGroup>
+                        {textAlignItems.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
                     </SelectContent>
                   </Select>
                 </div>

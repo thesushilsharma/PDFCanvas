@@ -8,6 +8,7 @@ import {
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuTrigger,
   DropdownMenuSeparator,
@@ -148,61 +149,72 @@ export const DistributionControls: React.FC<DistributionControlsProps> = ({
   return (
     <DropdownMenu>
       <Tooltip>
-        <TooltipTrigger asChild>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-7 w-7"
-              disabled={disabled || !canAlign}
-            >
-              <AlignHorizontalSpaceAround className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
+        <TooltipTrigger
+          render={
+            <DropdownMenuTrigger
+              render={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="h-7 w-7"
+                  disabled={disabled || !canAlign}
+                  aria-label="Align and Distribute"
+                />
+              }
+            />
+          }
+        >
+          <AlignHorizontalSpaceAround className="h-4 w-4" />
         </TooltipTrigger>
         <TooltipContent side="bottom">
           <p>Align & Distribute</p>
         </TooltipContent>
       </Tooltip>
-      
+
       <DropdownMenuContent align="start" className="w-48">
-        <DropdownMenuLabel className="text-xs">Align</DropdownMenuLabel>
-        <DropdownMenuItem onClick={alignLeft} disabled={!canAlign}>
-          <AlignStartHorizontal className="mr-2 h-4 w-4" />
-          Align Left
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={alignCenterH} disabled={!canAlign}>
-          <AlignCenterHorizontal className="mr-2 h-4 w-4" />
-          Align Center Horizontal
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={alignRight} disabled={!canAlign}>
-          <AlignEndHorizontal className="mr-2 h-4 w-4" />
-          Align Right
-        </DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="text-xs">Align</DropdownMenuLabel>
+          <DropdownMenuItem onClick={alignLeft} disabled={!canAlign}>
+            <AlignStartHorizontal className="mr-2 h-4 w-4" />
+            Align Left
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={alignCenterH} disabled={!canAlign}>
+            <AlignCenterHorizontal className="mr-2 h-4 w-4" />
+            Align Center Horizontal
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={alignRight} disabled={!canAlign}>
+            <AlignEndHorizontal className="mr-2 h-4 w-4" />
+            Align Right
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={alignTop} disabled={!canAlign}>
-          <AlignStartVertical className="mr-2 h-4 w-4" />
-          Align Top
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={alignCenterV} disabled={!canAlign}>
-          <AlignCenterVertical className="mr-2 h-4 w-4" />
-          Align Center Vertical
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={alignBottom} disabled={!canAlign}>
-          <AlignEndVertical className="mr-2 h-4 w-4" />
-          Align Bottom
-        </DropdownMenuItem>
-        
+        <DropdownMenuGroup>
+          <DropdownMenuItem onClick={alignTop} disabled={!canAlign}>
+            <AlignStartVertical className="mr-2 h-4 w-4" />
+            Align Top
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={alignCenterV} disabled={!canAlign}>
+            <AlignCenterVertical className="mr-2 h-4 w-4" />
+            Align Center Vertical
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={alignBottom} disabled={!canAlign}>
+            <AlignEndVertical className="mr-2 h-4 w-4" />
+            Align Bottom
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
+
         <DropdownMenuSeparator />
-        <DropdownMenuLabel className="text-xs">Distribute (3+ elements)</DropdownMenuLabel>
-        <DropdownMenuItem onClick={distributeHorizontally} disabled={!canDistribute}>
-          <AlignHorizontalJustifyCenter className="mr-2 h-4 w-4" />
-          Distribute Horizontally
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={distributeVertically} disabled={!canDistribute}>
-          <AlignVerticalJustifyCenter className="mr-2 h-4 w-4" />
-          Distribute Vertically
-        </DropdownMenuItem>
+        <DropdownMenuGroup>
+          <DropdownMenuLabel className="text-xs">Distribute (3+ elements)</DropdownMenuLabel>
+          <DropdownMenuItem onClick={distributeHorizontally} disabled={!canDistribute}>
+            <AlignHorizontalJustifyCenter className="mr-2 h-4 w-4" />
+            Distribute Horizontally
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={distributeVertically} disabled={!canDistribute}>
+            <AlignVerticalJustifyCenter className="mr-2 h-4 w-4" />
+            Distribute Vertically
+          </DropdownMenuItem>
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

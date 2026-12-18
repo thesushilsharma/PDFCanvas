@@ -184,11 +184,9 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
                 {layouts.length} saved layout{layouts.length !== 1 ? 's' : ''}
               </span>
               <Label className="cursor-pointer">
-                <Button variant="outline" size="sm" asChild>
-                  <span className="gap-1.5">
-                    <Upload className="h-3.5 w-3.5" />
-                    Import
-                  </span>
+                <Button variant="outline" size="sm" nativeButton={false} render={<span className="gap-1.5" />}>
+                  <Upload data-icon="inline-start" />
+                  Import
                 </Button>
                 <input
                   type="file"
