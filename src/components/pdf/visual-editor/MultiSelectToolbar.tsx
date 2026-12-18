@@ -50,7 +50,7 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
   return (
     <TooltipProvider delay={200}>
       <div
-        className="absolute z-50 flex items-center gap-1 p-1.5 bg-card border border-border rounded-lg shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200"
+        className="floating-surface absolute z-50 flex items-center gap-1 p-1.5 rounded-xl animate-in fade-in slide-in-from-bottom-2 duration-150"
         style={{
           left: position.x,
           top: position.y - 50,
@@ -58,7 +58,7 @@ export const MultiSelectToolbar: React.FC<MultiSelectToolbarProps> = ({
         }}
       >
         {/* Selection count badge */}
-        <div className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-medium rounded mr-1">
+        <div className="px-2 py-0.5 bg-primary/10 text-primary text-xs font-medium tabular-nums rounded-md mr-1">
           {selectedNodes.length} selected
         </div>
 

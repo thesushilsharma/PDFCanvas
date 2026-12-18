@@ -59,8 +59,8 @@ const DraggablePaletteItem: React.FC<DraggablePaletteItemProps> = ({
       onDragStart={handleDragStart}
       className={`
         group flex w-full max-w-full min-w-0 items-center gap-2.5 overflow-hidden p-2.5 rounded-lg border border-border 
-        bg-card hover:bg-accent/50 cursor-grab active:cursor-grabbing
-        transition-all duration-150
+        bg-card hover:bg-accent cursor-grab active:cursor-grabbing active:scale-[0.985]
+        transition-[transform,background-color,border-color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]
         ${isDragging ? 'opacity-50 ring-2 ring-primary' : ''}
       `}
     >

@@ -1,5 +1,6 @@
-import React, { useRef, useState, useCallback, useMemo } from 'react';
+import React, { useRef, useState, useCallback, useMemo, useEffect } from 'react';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import type { PageOrientation, PageSize } from '@/lib/pdf/types';
 import { CanvasNode as CanvasNodeType, DraggableNodeType } from './types';
 import FreeformNode from './FreeformNode';
 import GridOverlay, { snapToGrid } from './GridOverlay';
@@ -58,11 +59,18 @@ interface FreeformCanvasProps {
   onZoomChange?: (zoom: number) => void;
   showLayersPanel?: boolean;
   onToggleLayersPanel?: () => void;
+  pageSize?: PageSize;
+  orientation?: PageOrientation;
 }
 
-// A4 dimensions in pixels (at 96 DPI)
-const A4_WIDTH = 595; // 210mm
-const A4_HEIGHT = 842; // 297mm
+// Page dimensions in pixels at 72pt = 1in PDF coordinate base
+const PAGE_DIMENSIONS: Record<PageSize, { width: number; height: number; label: string }> = {
+  A4: { width: 595, height: 842, label: 'A4' },
+  LETTER: { width: 612, height: 792, label: 'Letter' },
+  LEGAL: { width: 612, height: 1008, label: 'Legal' },
+  A3: { width: 842, height: 1191, label: 'A3' },
+  A5: { width: 420, height: 595, label: 'A5' },
+};
 
 // Default node height estimate for alignment calculations
 const DEFAULT_NODE_HEIGHT = 80;
@@ -137,7 +145,14 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
   onZoomChange: externalOnZoomChange,
   showLayersPanel = false,
   onToggleLayersPanel,
+  pageSize = 'A4',
+  orientation = 'portrait',
 }) => {
+  const baseDims = PAGE_DIMENSIONS[pageSize] ?? PAGE_DIMENSIONS.A4;
+  const pageWidth = orientation === 'landscape' ? baseDims.height : baseDims.width;
+  const pageHeight = orientation === 'landscape' ? baseDims.width : baseDims.height;
+  const viewportRef = useRef<HTMLDivElement>(null);
+  const hasAutoFittedRef = useRef(false);
   const canvasRef = useRef<HTMLDivElement>(null);
   const [isDragOver, setIsDragOver] = useState(false);
   const [internalZoom, setInternalZoom] = useState(1);
@@ -173,6 +188,39 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
     onZoomChange,
     enabled: true,
   });
+
+  // Fit page cleanly into the available canvas viewport on initial load
+  const computeFitZoom = useCallback(() => {
+    const el = viewportRef.current;
+    if (!el) return 1;
+    const rect = el.getBoundingClientRect();
+    if (rect.width < 100 || rect.height < 100) return 1;
+    const rulerOffset = showRulers ? 24 : 0;
+    const availableW = Math.max(100, rect.width - 56 - rulerOffset);
+    const availableH = Math.max(100, rect.height - 56 - rulerOffset);
+    const fit = Math.min(availableW / pageWidth, availableH / pageHeight, 1);
+    return Math.max(0.35, Math.round(fit * 20) / 20);
+  }, [pageWidth, pageHeight, showRulers]);
+
+  useEffect(() => {
+    if (hasAutoFittedRef.current || externalZoom !== undefined) return;
+    const id = requestAnimationFrame(() => {
+      setInternalZoom(computeFitZoom());
+      hasAutoFittedRef.current = true;
+    });
+    return () => cancelAnimationFrame(id);
+  }, [computeFitZoom, externalZoom]);
+
+  // Ctrl/Cmd + Wheel smooth zooming
+  const handleWheelZoom = useCallback((e: React.WheelEvent) => {
+    if (!e.ctrlKey && !e.metaKey) return;
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.05 : -0.05;
+    const next = Math.min(3, Math.max(0.25, Math.round((zoom + delta) * 100) / 100));
+    onZoomChange(next);
+  }, [zoom, onZoomChange]);
+
+  const effectiveShowMinimap = showMinimap || (zoom > 1.25 && nodes.length > 0);
 
   const handleCanvasClick = (e: React.MouseEvent) => {
     if (e.target === e.currentTarget || (e.target as HTMLElement).closest('[data-canvas-background]')) {
@@ -318,8 +366,8 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
     const { guides } = findAlignmentSnaps(
       movingBounds,
       otherBounds,
-      A4_WIDTH,
-      A4_HEIGHT
+      pageWidth,
+      pageHeight
     );
 
     setAlignmentGuides(guides);
@@ -362,8 +410,8 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
       const { x: snapX, y: snapY, guides, spacingIndicators: spacing, edgeConnections: connections } = findAlignmentSnaps(
         movingBounds,
         otherBounds,
-        A4_WIDTH,
-        A4_HEIGHT
+        pageWidth,
+        pageHeight
       );
 
       setAlignmentGuides(guides);
@@ -383,7 +431,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
     } else {
       onUpdateNode(id, updates);
     }
-  }, [nodes, onUpdateNode]);
+  }, [nodes, onUpdateNode, pageWidth, pageHeight]);
 
   // Calculate multi-select toolbar position
   const selectedNodesForToolbar = useMemo(() => 
@@ -511,7 +559,9 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
           <div className="flex items-center gap-2 min-w-0 whitespace-nowrap">
             <FileText className="h-4 w-4 shrink-0 text-muted-foreground" />
             <span className="text-sm font-medium">Page 1</span>
-            <span className="hidden 2xl:inline text-xs text-muted-foreground">• A4 Portrait</span>
+            <span className="hidden 2xl:inline text-xs text-muted-foreground capitalize">
+              • {baseDims.label} {orientation}
+            </span>
           </div>
           <div className="flex items-center gap-2 shrink-0 whitespace-nowrap">
             <div className="hidden sm:flex items-center gap-1.5 text-xs text-muted-foreground">
@@ -523,7 +573,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
               <TooltipTrigger
                 render={
                   <Button
-                    variant={showMinimap ? "secondary" : "ghost"}
+                    variant={effectiveShowMinimap ? "secondary" : "ghost"}
                     size="icon"
                     className="h-7 w-7"
                     aria-label="Toggle minimap"
@@ -556,11 +606,20 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="h-7 px-2 text-xs tabular-nums"
+            onClick={() => onZoomChange(computeFitZoom())}
+          >
+            Fit
+          </Button>
           <ZoomControls zoom={zoom} onZoomChange={onZoomChange} />
         </div>
       </div>
 
       {/* Canvas Area with Rulers */}
+      <div ref={viewportRef} className="flex-1 flex min-h-0 w-full min-w-0" onWheel={handleWheelZoom}>
       <ScrollArea className="flex-1 w-full min-w-0">
         <div className="p-6 flex justify-center min-w-full">
           <div className="relative shrink-0" style={{ transform: `scale(${zoom})`, transformOrigin: 'top center' }}>
@@ -569,7 +628,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
               <>
                 <InteractiveRuler
                   orientation="horizontal"
-                  length={A4_WIDTH}
+                  length={pageWidth}
                   gridSize={gridSize}
                   guides={customGuides}
                   onAddGuide={handleAddGuide}
@@ -578,7 +637,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
                 />
                 <InteractiveRuler
                   orientation="vertical"
-                  length={A4_HEIGHT}
+                  length={pageHeight}
                   gridSize={gridSize}
                   guides={customGuides}
                   onAddGuide={handleAddGuide}
@@ -592,13 +651,13 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
             <div
               ref={canvasRef}
               className={`
-                relative bg-card rounded-lg border shadow-sm
-                transition-all duration-200 overflow-hidden
-                ${isDragOver ? 'ring-2 ring-primary border-primary' : 'border-border'}
+                relative paper-shadow rounded-md
+                transition-[box-shadow,outline-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] overflow-hidden
+                ${isDragOver ? 'ring-2 ring-primary' : ''}
               `}
               style={{
-                width: A4_WIDTH,
-                minHeight: A4_HEIGHT,
+                width: pageWidth,
+                minHeight: pageHeight,
                 marginLeft: showRulers ? 24 : 0,
                 marginTop: showRulers ? 24 : 0,
                 ...getPageTemplateStyle(pageTemplate),
@@ -616,8 +675,8 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
               <GridOverlay
                 gridSize={gridSize}
                 visible={showGrid}
-                width={A4_WIDTH}
-                height={A4_HEIGHT}
+                width={pageWidth}
+                height={pageHeight}
               />
 
               {/* Custom Guide Lines */}
@@ -625,8 +684,8 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
                 <GuideLine
                   key={guide.id}
                   guide={guide}
-                  canvasWidth={A4_WIDTH}
-                  canvasHeight={A4_HEIGHT}
+                  canvasWidth={pageWidth}
+                  canvasHeight={pageHeight}
                 />
               ))}
 
@@ -682,7 +741,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
               {/* Nodes */}
               <div 
                 className="relative" 
-                style={{ zIndex: 10, minHeight: A4_HEIGHT }}
+                style={{ zIndex: 10, minHeight: pageHeight }}
                 onMouseUp={handleNodeDragEnd}
               >
                 {nodes.map((node, index) => (
@@ -718,6 +777,7 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
         </div>
       </ScrollArea>
       </div>
+      </div>
 
       {/* Layers Panel */}
       {showLayersPanel && (
@@ -734,12 +794,12 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
       )}
 
       {/* Minimap */}
-      {showMinimap && (
+      {effectiveShowMinimap && (
         <div className="absolute bottom-4 right-4 z-50">
           <CanvasMinimap
             nodes={nodes}
-            canvasWidth={A4_WIDTH}
-            canvasHeight={A4_HEIGHT}
+            canvasWidth={pageWidth}
+            canvasHeight={pageHeight}
             selectedNodeIds={selectedNodeIds}
           />
         </div>

@@ -1,6 +1,6 @@
 "use client"
 
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useEffect } from 'react';
 import { templates, TemplateName } from '@/lib/pdf/templates';
 import { PDFDocumentNode, PDFDataContext } from '@/lib/pdf/types';
 import { downloadXML } from '@/lib/pdf/xml-export';
@@ -9,6 +9,7 @@ import SchemaEditor from './SchemaEditor';
 import TemplateSelector from './TemplateSelector';
 import SaveLoadDialog from './SaveLoadDialog';
 import { VisualEditor } from './visual-editor';
+import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
@@ -23,6 +24,7 @@ import {
   Save,
   FolderOpen,
   FileCode2,
+  PanelRight,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -53,8 +55,22 @@ export const PDFGenerator: React.FC = () => {
   const [schema, setSchema] = useState<PDFDocumentNode>(blankDocument);
   const [data, setData] = useState<PDFDataContext>({});
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [splitPreview, setSplitPreview] = useState(false);
   const [saveDialogOpen, setSaveDialogOpen] = useState(false);
   const [loadDialogOpen, setLoadDialogOpen] = useState(false);
+
+  // Toggle split live preview with Cmd/Ctrl + \
+  useEffect(() => {
+    if (viewMode !== 'editor') return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key === '\\') {
+        e.preventDefault();
+        setSplitPreview((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [viewMode]);
 
   const handleSelectTemplate = useCallback((name: TemplateName) => {
     const template = templates[name];
@@ -92,18 +108,19 @@ export const PDFGenerator: React.FC = () => {
       <div className="min-h-screen bg-background">
         {/* Header */}
         <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
-          <div className="mx-auto w-full max-w-[1400px] px-8 py-4">
+          <div className="mx-auto w-full max-w-[1400px] px-8 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="p-2 rounded-lg bg-primary">
                 <FileText className="h-5 w-5 text-primary-foreground" />
               </div>
               <div>
-                <h1 className="text-xl font-semibold">PDF Generator</h1>
+                <h1 className="text-xl font-semibold tracking-[-0.02em]">PDF Generator</h1>
                 <p className="text-sm text-muted-foreground">
                   Production-grade PDF generation with React
                 </p>
               </div>
             </div>
+            <ThemeToggle />
           </div>
         </header>
 
@@ -194,15 +211,29 @@ export const PDFGenerator: React.FC = () => {
         </Tabs>
 
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={() => setSaveDialogOpen(true)} className="h-9 px-3 gap-1.5">
+          {editorTab === 'dragdrop' && (
+            <Button
+              variant={splitPreview ? "secondary" : "ghost"}
+              size="sm"
+              onClick={() => setSplitPreview((prev) => !prev)}
+              className="h-8 px-2.5 gap-1.5"
+              title="Toggle Split Preview (Ctrl+\)"
+            >
+              <PanelRight className="h-3.5 w-3.5" />
+              <span className="hidden lg:inline">Split</span>
+            </Button>
+          )}
+          <ThemeToggle />
+          <div className="w-px h-5 bg-border mx-0.5" />
+          <Button variant="outline" size="sm" onClick={() => setSaveDialogOpen(true)} className="h-8 px-3 gap-1.5">
             <Save className="h-3.5 w-3.5" />
             Save
           </Button>
-          <Button variant="outline" size="sm" onClick={() => setLoadDialogOpen(true)} className="h-9 px-3 gap-1.5">
+          <Button variant="outline" size="sm" onClick={() => setLoadDialogOpen(true)} className="h-8 px-3 gap-1.5">
             <FolderOpen className="h-3.5 w-3.5" />
             Load
           </Button>
-          <Button variant="outline" size="sm" onClick={handleExportXML} className="h-9 px-3 gap-1.5">
+          <Button variant="outline" size="sm" onClick={handleExportXML} className="h-8 px-3 gap-1.5">
             <FileCode2 className="h-3.5 w-3.5" />
             XML
           </Button>
@@ -211,20 +242,23 @@ export const PDFGenerator: React.FC = () => {
 
       {/* Editor Content */}
       <div className="flex-1 min-h-0 overflow-hidden">
-        {editorTab === 'dragdrop' ? (
+        {editorTab === 'dragdrop' && !splitPreview && (
+          <VisualEditor
+            schema={schema}
+            onSchemaChange={setSchema}
+          />
+        )}
+
+        {editorTab === 'dragdrop' && splitPreview && (
           <ResizablePanelGroup direction="horizontal">
-            {/* Visual Editor */}
-            <ResizablePanel defaultSize="60%" minSize="40%">
+            <ResizablePanel defaultSize="62%" minSize="40%">
               <VisualEditor
                 schema={schema}
                 onSchemaChange={setSchema}
               />
             </ResizablePanel>
-
             <ResizableHandle withHandle />
-
-            {/* Preview */}
-            <ResizablePanel defaultSize="40%" minSize="25%">
+            <ResizablePanel defaultSize="38%" minSize="25%">
               <PDFPreview
                 schema={schema}
                 data={data}
@@ -232,7 +266,17 @@ export const PDFGenerator: React.FC = () => {
               />
             </ResizablePanel>
           </ResizablePanelGroup>
-        ) : (
+        )}
+
+        {editorTab === 'visual' && (
+          <PDFPreview
+            schema={schema}
+            data={data}
+            filename={`${selectedTemplate || 'document'}.pdf`}
+          />
+        )}
+
+        {editorTab === 'code' && (
           <ResizablePanelGroup direction="horizontal">
             {/* Sidebar */}
             <ResizablePanel 

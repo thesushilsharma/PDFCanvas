@@ -41,7 +41,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
           className="flex h-full text-left cursor-pointer"
           aria-label="Create blank document"
         >
-          <Card className="group flex h-full w-full flex-col cursor-pointer transition-all duration-300 hover:shadow-xl hover:border-primary/50 hover:scale-[1.02] active:scale-[0.98]">
+          <Card className="group flex h-full w-full flex-col cursor-pointer transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 hover:shadow-lg hover:border-primary/50 active:scale-[0.985]">
             <CardHeader className="pb-3">
               <div className="w-12 h-12 rounded-2xl bg-muted flex items-center justify-center mb-3 group-hover:bg-primary/10 transition-colors">
                 <Plus className="h-6 w-6 text-muted-foreground group-hover:text-primary transition-colors" />
@@ -65,9 +65,9 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
             aria-pressed={selectedTemplate === key}
           >
             <Card
-              className={`group flex h-full w-full flex-col cursor-pointer transition-all duration-300 hover:shadow-xl hover:scale-[1.02] active:scale-[0.98] ${
+              className={`group flex h-full w-full flex-col cursor-pointer transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-0.5 hover:shadow-lg active:scale-[0.985] ${
                 selectedTemplate === key
-                  ? 'border-primary shadow-lg ring-2 ring-primary/20'
+                  ? 'border-primary shadow-md ring-2 ring-primary/20'
                   : 'hover:border-primary/50'
               }`}
             >

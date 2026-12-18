@@ -28,8 +28,23 @@ const textAlignItems = [
   { label: 'Justify', value: 'justify' },
 ];
 import { CanvasNode, DraggableNodeType } from './types';
-import { Settings, Palette, Box, Type as TypeIcon, Move } from 'lucide-react';
+import type { PageOrientation, PageSize } from '@/lib/pdf/types';
+import { Settings, Palette, Box, Type as TypeIcon, Move, FileText } from 'lucide-react';
 import { pixelsToMm } from './GridOverlay';
+
+const pageSizeItems = [
+  { label: 'A4 (210 × 297 mm)', value: 'A4' },
+  { label: 'Letter (8.5 × 11 in)', value: 'LETTER' },
+  { label: 'Legal (8.5 × 14 in)', value: 'LEGAL' },
+  { label: 'A3 (297 × 420 mm)', value: 'A3' },
+  { label: 'A5 (148 × 210 mm)', value: 'A5' },
+];
+
+export interface PageSettings {
+  size: PageSize;
+  orientation: PageOrientation;
+  margins: { top: number; right: number; bottom: number; left: number };
+}
 
 // Convert mm to pixels (assuming 96 DPI, 1 inch = 25.4mm)
 const mmToPixels = (mm: number) => (mm / 25.4) * 96;
@@ -38,14 +53,116 @@ interface PropertiesPanelProps {
   selectedNode: CanvasNode | null;
   onUpdateNode: (id: string, updates: Partial<CanvasNode>) => void;
   showPositionControls?: boolean;
+  pageSettings?: PageSettings;
+  onUpdatePageSettings?: (updates: Partial<PageSettings>) => void;
 }
 
 export const PropertiesPanel: React.FC<PropertiesPanelProps> = ({
   selectedNode,
   onUpdateNode,
   showPositionControls = false,
+  pageSettings,
+  onUpdatePageSettings,
 }) => {
   if (!selectedNode) {
+    if (pageSettings && onUpdatePageSettings) {
+      return (
+        <div className="h-full flex flex-col border-l border-border bg-card">
+          <div className="px-4 py-3 border-b border-border">
+            <h3 className="text-sm font-semibold">Page Settings</h3>
+            <p className="text-xs text-muted-foreground mt-0.5">
+              Select an element to edit its styles
+            </p>
+          </div>
+          <ScrollArea className="flex-1 min-h-0">
+            <div className="p-4 flex flex-col gap-5">
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <FileText className="h-4 w-4 text-primary" />
+                  Paper
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label className="text-xs">Size</Label>
+                  <Select
+                    items={pageSizeItems}
+                    value={pageSettings.size}
+                    onValueChange={(value) => {
+                      if (value) onUpdatePageSettings({ size: value as PageSize });
+                    }}
+                  >
+                    <SelectTrigger className="h-8 w-full">
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectGroup>
+                        {pageSizeItems.map((item) => (
+                          <SelectItem key={item.value} value={item.value}>
+                            {item.label}
+                          </SelectItem>
+                        ))}
+                      </SelectGroup>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex flex-col gap-1.5">
+                  <Label className="text-xs">Orientation</Label>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    <Button
+                      variant={pageSettings.orientation === 'portrait' ? 'secondary' : 'outline'}
+                      size="sm"
+                      className="h-8 text-xs"
+                      onClick={() => onUpdatePageSettings({ orientation: 'portrait' })}
+                    >
+                      Portrait
+                    </Button>
+                    <Button
+                      variant={pageSettings.orientation === 'landscape' ? 'secondary' : 'outline'}
+                      size="sm"
+                      className="h-8 text-xs"
+                      onClick={() => onUpdatePageSettings({ orientation: 'landscape' })}
+                    >
+                      Landscape
+                    </Button>
+                  </div>
+                </div>
+              </div>
+
+              <Separator />
+
+              <div className="flex flex-col gap-3">
+                <div className="flex items-center gap-2 text-sm font-medium">
+                  <Box className="h-4 w-4 text-primary" />
+                  Margins (pt)
+                </div>
+                <div className="grid grid-cols-2 gap-3">
+                  {(['top', 'right', 'bottom', 'left'] as const).map((side) => (
+                    <div key={side} className="flex flex-col gap-1.5">
+                      <Label className="text-xs capitalize">{side}</Label>
+                      <Input
+                        type="number"
+                        min={0}
+                        max={200}
+                        value={pageSettings.margins[side]}
+                        onChange={(e) =>
+                          onUpdatePageSettings({
+                            margins: {
+                              ...pageSettings.margins,
+                              [side]: Math.max(0, parseInt(e.target.value, 10) || 0),
+                            },
+                          })
+                        }
+                        className="h-8 tabular-nums"
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </ScrollArea>
+        </div>
+      );
+    }
+
     return (
       <div className="h-full flex flex-col border-l border-border bg-card">
         <div className="p-4 border-b border-border">

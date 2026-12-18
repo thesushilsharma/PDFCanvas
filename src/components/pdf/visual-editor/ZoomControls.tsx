@@ -73,7 +73,7 @@ export const ZoomControls: React.FC<ZoomControlsProps> = ({
               <Button
                 variant="ghost"
                 size="sm"
-                className="h-7 px-2 text-xs font-mono min-w-[52px]"
+                className="h-7 px-2 text-xs font-mono tabular-nums min-w-[52px]"
               />
             }
           >

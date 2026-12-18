@@ -131,7 +131,7 @@ export const InteractiveRuler: React.FC<InteractiveRulerProps> = ({
           {tick.type === 'major' && tick.label && (
             <span
               className={cn(
-                'absolute text-[9px] text-muted-foreground font-mono pointer-events-none',
+                'absolute text-[9px] text-muted-foreground font-mono tabular-nums pointer-events-none',
                 isHorizontal 
                   ? 'top-0.5 -translate-x-1/2' 
                   : 'left-0.5 -translate-y-1/2 -rotate-90 origin-left'

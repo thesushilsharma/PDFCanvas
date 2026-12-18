@@ -97,7 +97,7 @@ export const CanvasMinimap: React.FC<CanvasMinimapProps> = ({
   };
 
   return (
-    <div className="bg-card border border-border rounded-lg shadow-lg overflow-hidden">
+    <div className="floating-surface rounded-xl overflow-hidden transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
       {/* Header */}
       <div className="px-2 py-1.5 border-b border-border bg-muted/30">
         <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
@@ -171,11 +171,11 @@ export const CanvasMinimap: React.FC<CanvasMinimapProps> = ({
 
       {/* Stats */}
       <div className="px-2 py-1.5 border-t border-border bg-muted/20 flex items-center justify-between">
-        <span className="text-[9px] text-muted-foreground">
+        <span className="text-[9px] text-muted-foreground tabular-nums">
           {nodes.length} element{nodes.length !== 1 ? 's' : ''}
         </span>
         {selectedNodeIds.size > 0 && (
-          <span className="text-[9px] text-primary font-medium">
+          <span className="text-[9px] text-primary font-medium tabular-nums">
             {selectedNodeIds.size} selected
           </span>
         )}

@@ -177,7 +177,7 @@ export const LayersPanel: React.FC<LayersPanelProps> = ({
                     <span className="text-xs font-medium truncate block">
                       {labelMap[node.type]}
                     </span>
-                    <span className="text-[10px] text-muted-foreground">
+                    <span className="text-[10px] text-muted-foreground tabular-nums">
                       z: {actualIndex + 1}
                     </span>
                   </div>

@@ -23,7 +23,7 @@ import {
 import ComponentPalette from './ComponentPalette';
 import EditorCanvas from './EditorCanvas';
 import FreeformCanvas from './FreeformCanvas';
-import PropertiesPanel from './PropertiesPanel';
+import PropertiesPanel, { type PageSettings } from './PropertiesPanel';
 import PageNavigator, { PageData } from './PageNavigator';
 import HistoryPanel from './HistoryPanel';
 import DistributionControls from './DistributionControls';
@@ -1238,14 +1238,14 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
         <div className="flex-1 overflow-hidden">
           <ResizablePanelGroup direction="horizontal">
             {/* Component Palette */}
-            <ResizablePanel defaultSize="20%" minSize="15%" maxSize="30%">
+            <ResizablePanel defaultSize="19%" minSize="15%" maxSize="28%">
               <ComponentPalette enableDragData={canvasMode === 'freeform'} />
             </ResizablePanel>
 
             <ResizableHandle withHandle />
 
             {/* Canvas */}
-            <ResizablePanel defaultSize="55%" minSize="35%">
+            <ResizablePanel defaultSize="59%" minSize="38%">
               {canvasMode === 'flow' ? (
                 <EditorCanvas
                   nodes={nodes}
@@ -1281,6 +1281,8 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                   snapEnabled={snapEnabled}
                   showLayersPanel={showLayersPanel}
                   onToggleLayersPanel={() => setShowLayersPanel(!showLayersPanel)}
+                  pageSize={schema.pages[currentPageIndex]?.size ?? schema.pages[0]?.size ?? 'A4'}
+                  orientation={schema.pages[currentPageIndex]?.orientation ?? schema.pages[0]?.orientation ?? 'portrait'}
                 />
               )}
             </ResizablePanel>
@@ -1288,13 +1290,30 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
             <ResizableHandle withHandle />
 
             {/* Properties & Panels */}
-            <ResizablePanel defaultSize="25%" minSize="20%" maxSize="35%">
+            <ResizablePanel defaultSize="22%" minSize="18%" maxSize="35%">
               <ResizablePanelGroup direction="vertical">
                 <ResizablePanel defaultSize={showHistoryPanel || showStylePresets ? "60%" : "100%"}>
                   <PropertiesPanel
                     selectedNode={selectedNode}
                     onUpdateNode={handleUpdateNode}
                     showPositionControls={canvasMode === 'freeform'}
+                    pageSettings={{
+                      size: schema.pages[currentPageIndex]?.size ?? schema.pages[0]?.size ?? 'A4',
+                      orientation: schema.pages[currentPageIndex]?.orientation ?? schema.pages[0]?.orientation ?? 'portrait',
+                      margins: {
+                        top: schema.pages[currentPageIndex]?.margins?.top ?? schema.pages[0]?.margins?.top ?? 50,
+                        right: schema.pages[currentPageIndex]?.margins?.right ?? schema.pages[0]?.margins?.right ?? 50,
+                        bottom: schema.pages[currentPageIndex]?.margins?.bottom ?? schema.pages[0]?.margins?.bottom ?? 50,
+                        left: schema.pages[currentPageIndex]?.margins?.left ?? schema.pages[0]?.margins?.left ?? 50,
+                      },
+                    }}
+                    onUpdatePageSettings={(updates: Partial<PageSettings>) => {
+                      const targetIndex = schema.pages[currentPageIndex] ? currentPageIndex : 0;
+                      const nextPages = schema.pages.map((p, idx) =>
+                        idx === targetIndex ? { ...p, ...updates } : p
+                      );
+                      onSchemaChange({ ...schema, pages: nextPages });
+                    }}
                   />
                 </ResizablePanel>
 

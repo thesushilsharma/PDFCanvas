@@ -128,7 +128,7 @@ export const ShortcutsOverlay: React.FC<ShortcutsOverlayProps> = ({
   if (sections.length === 0) {
     return (
       <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] pointer-events-none">
-        <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg shadow-lg px-4 py-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
+        <div className="floating-surface rounded-xl px-4 py-3 animate-in fade-in slide-in-from-bottom-2 duration-150">
           <p className="text-sm text-muted-foreground">
             Hold <kbd className="px-1.5 py-0.5 text-xs font-mono bg-muted rounded border border-border">Shift</kbd> with selection for shortcuts
           </p>
@@ -139,7 +139,7 @@ export const ShortcutsOverlay: React.FC<ShortcutsOverlayProps> = ({
 
   return (
     <div className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[100] pointer-events-none">
-      <div className="bg-popover/95 backdrop-blur-sm border border-border rounded-lg shadow-lg p-3 animate-in fade-in slide-in-from-bottom-2 duration-200">
+      <div className="floating-surface rounded-xl p-3 animate-in fade-in slide-in-from-bottom-2 duration-150">
         <div className="flex items-center gap-1 mb-2">
           <kbd className="px-1.5 py-0.5 text-xs font-mono bg-primary text-primary-foreground rounded">Shift</kbd>
           <span className="text-xs text-muted-foreground">held — press a key:</span>
