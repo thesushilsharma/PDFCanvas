@@ -1,10 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { ThemeProvider } from "next-themes";
-import { NuqsAdapter } from 'nuqs/adapters/next/app'
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 import "./globals.css";
 import QueryProvider from "@/context/QueryProvider";
-import { Toaster } from "@/components/ui/sonner"
+import { Toaster } from "@/components/ui/sonner";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -16,9 +16,34 @@ const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
 });
 
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "PDFCanvas - Visual PDF Editor for React",
-  description: "Production-grade PDF generation with React, visual drag-and-drop editing, JSON schemas, and live preview.",
+  title: {
+    default: "PDFCanvas - Visual React PDF Editor",
+    template: "%s | PDFCanvas",
+  },
+  description:
+    "A production-grade visual editor for creating React PDF documents. Design visually, bind data with JSON schemas, and export pixel-perfect PDFs.",
+  keywords: [
+    "react-pdf",
+    "pdf generator",
+    "visual editor",
+    "react",
+    "next.js",
+    "pdf design",
+    "document generation",
+  ],
+  authors: [{ name: "Sushil Sharma", url: "https://github.com/thesushilsharma" }],
+  creator: "Sushil Sharma",
+  icons: {
+    icon: "/favicon.ico",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -28,13 +28,12 @@ import type {
   PDFStyle,
 } from './types';
 
-// Register fonts (can be extended)
+// Default font configuration
+// Note: @react-pdf/renderer natively supports standard 14 PDF fonts (Helvetica, Times-Roman, Courier).
+// WOFF2 is not supported by fontkit and causes DataView bounds RangeErrors; custom fonts must be static TTF/WOFF.
 Font.register({
-  family: 'Inter',
-  fonts: [
-    { src: 'https://cdn.jsdelivr.net/npm/@fontsource/inter@latest/files/inter-latin-400-normal.woff2', fontWeight: 'normal' },
-    { src: 'https://cdn.jsdelivr.net/npm/@fontsource/inter@latest/files/inter-latin-700-normal.woff2', fontWeight: 'bold' },
-  ],
+  family: 'Roboto',
+  src: 'https://cdnjs.cloudflare.com/ajax/libs/ink/3.1.10/fonts/Roboto/roboto-light-webfont.ttf',
 });
 
 // Convert our style to react-pdf style
@@ -331,7 +330,7 @@ const RenderNode: React.FC<RenderProps> = ({ node, data }) => {
 const RenderPage: React.FC<{ node: PDFPageNode; data: PDFDataContext }> = ({ node, data }) => {
   const pageStyle = StyleSheet.create({
     page: {
-      fontFamily: 'Inter',
+      fontFamily: node.style?.fontFamily || 'Helvetica',
       fontSize: 12,
       paddingTop: node.margins?.top ?? 40,
       paddingRight: node.margins?.right ?? 40,

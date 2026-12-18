@@ -133,7 +133,7 @@ export const PDFPreview: React.FC<PDFPreviewProps> = ({
             width={viewerWidth}
             height={viewerHeight}
             showToolbar={false}
-            className="rounded-lg shadow-2xl border border-border"
+            className="rounded-lg shadow-xl border border-border"
           >
             {document}
           </PDFViewer>

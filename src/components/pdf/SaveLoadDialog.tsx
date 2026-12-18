@@ -211,9 +211,10 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
               ) : (
                 <div className="p-2 space-y-2">
                   {layouts.map((layout) => (
-                    <button
+                    <div
                       key={layout.id}
-                      type="button"
+                      role="button"
+                      tabIndex={0}
                       className={`
                         w-full text-left p-3 rounded-lg border cursor-pointer transition-all
                         ${
@@ -223,6 +224,12 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
                         }
                       `}
                       onClick={() => setSelectedId(layout.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedId(layout.id);
+                        }
+                      }}
                     >
                       <div className="flex items-start justify-between">
                         <div className="flex-1 min-w-0">
@@ -258,7 +265,7 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
                           </Button>
                         </div>
                       </div>
-                    </button>
+                    </div>
                   ))}
                 </div>
               )}
