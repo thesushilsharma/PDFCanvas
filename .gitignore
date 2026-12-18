@@ -145,3 +145,4 @@ vite.config.ts.timestamp-*
 next-env.d.ts
 
 /.agent/
+/.agents/skills
