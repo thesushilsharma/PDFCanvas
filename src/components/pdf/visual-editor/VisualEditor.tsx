@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useRef } from 'react';
 import {
   DndContext,
   DragEndEvent,
@@ -30,7 +30,8 @@ import DistributionControls from './DistributionControls';
 import StylePresetsPanel from './StylePresetsPanel';
 import { KeyboardShortcutsDialog } from './KeyboardShortcutsDialog';
 import { ContextualTooltip, getGroupingHint, getCopyStyleHint } from './ContextualTooltip';
-import { CanvasNode, DraggableNodeType } from './types';
+import { CanvasNode, DraggableNodeType, paletteItems } from './types';
+import { snapToGrid } from './GridOverlay';
 import { 
   PDFDocumentNode, 
   PDFNode, 
@@ -791,18 +792,77 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
   // DRAG AND DROP HANDLERS
   // ============================================================================
 
+  // Track pointer position during active @dnd-kit drag for exact freeform drop coordinates
+  const lastPointerRef = useRef<{ x: number; y: number } | null>(null);
+
+  useEffect(() => {
+    if (!activeId) {
+      lastPointerRef.current = null;
+      return;
+    }
+    const handlePointerMove = (e: PointerEvent) => {
+      lastPointerRef.current = { x: e.clientX, y: e.clientY };
+    };
+    window.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => window.removeEventListener('pointermove', handlePointerMove);
+  }, [activeId]);
+
   const handleDragStart = (event: DragStartEvent) => {
     setActiveId(event.active.id as string);
+    if (event.activatorEvent instanceof PointerEvent || event.activatorEvent instanceof MouseEvent) {
+      lastPointerRef.current = { x: event.activatorEvent.clientX, y: event.activatorEvent.clientY };
+    }
   };
 
   const handleDragEnd = (event: DragEndEvent) => {
     const { active, over } = event;
+    const pointer = lastPointerRef.current;
     setActiveId(null);
+    lastPointerRef.current = null;
+
+    const activeData = active.data.current;
+
+    // Handle dropping from palette in Freeform mode
+    if (activeData?.fromPalette && canvasMode === 'freeform') {
+      const nodeType = activeData.type as DraggableNodeType;
+      const canvasEl = document.querySelector<HTMLElement>('[data-freeform-canvas]');
+      if (!canvasEl) return;
+
+      const rect = canvasEl.getBoundingClientRect();
+      const pageW = Number(canvasEl.dataset.pageWidth) || 595;
+      const pageH = Number(canvasEl.dataset.pageHeight) || 842;
+      const translated = active.rect.current.translated;
+      const dropX = pointer?.x ?? (translated ? translated.left + translated.width / 2 : -1);
+      const dropY = pointer?.y ?? (translated ? translated.top + translated.height / 2 : -1);
+
+      const insideCanvas =
+        dropX >= rect.left &&
+        dropX <= rect.right &&
+        dropY >= rect.top &&
+        dropY <= rect.bottom;
+
+      if (over?.id !== 'freeform-canvas' && !insideCanvas) return;
+
+      const scaleX = rect.width / pageW || 1;
+      const scaleY = rect.height / pageH || 1;
+      let x = (dropX - rect.left) / scaleX;
+      let y = (dropY - rect.top) / scaleY;
+
+      if (snapEnabled) {
+        x = snapToGrid(x, gridSize);
+        y = snapToGrid(y, gridSize);
+      }
+
+      x = Math.max(0, Math.min(pageW - 100, x));
+      y = Math.max(0, Math.min(pageH - 40, y));
+
+      handleAddNodeFreeform(nodeType, x, y);
+      return;
+    }
 
     if (!over) return;
 
-    // Handle dropping from palette
-    const activeData = active.data.current;
+    // Handle dropping from palette in Flow mode
     if (activeData?.fromPalette && canvasMode === 'flow') {
       const nodeType = activeData.type as DraggableNodeType;
       const newNode = createDefaultNode(nodeType);
@@ -1239,7 +1299,12 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
           <ResizablePanelGroup direction="horizontal">
             {/* Component Palette */}
             <ResizablePanel defaultSize="19%" minSize="15%" maxSize="28%">
-              <ComponentPalette enableDragData={canvasMode === 'freeform'} />
+              <ComponentPalette
+                onAddNode={(type) => {
+                  const offset = (nodes.length % 6) * 20;
+                  handleAddNodeFreeform(type, 40 + offset, 40 + offset);
+                }}
+              />
             </ResizablePanel>
 
             <ResizableHandle withHandle />
@@ -1358,10 +1423,10 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
       </div>
 
       {/* Drag Overlay */}
-      <DragOverlay>
+      <DragOverlay dropAnimation={null}>
         {activeId && activeId.startsWith('palette-') && (
-          <div className="px-4 py-2 bg-primary text-primary-foreground rounded-lg shadow-lg text-sm font-medium opacity-90">
-            Dragging component...
+          <div className="floating-surface px-3.5 py-2 rounded-lg text-sm font-medium text-foreground ring-2 ring-primary/40 pointer-events-none">
+            {paletteItems.find((item) => `palette-${item.type}` === activeId)?.label ?? 'Component'}
           </div>
         )}
       </DragOverlay>

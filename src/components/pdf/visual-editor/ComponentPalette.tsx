@@ -28,7 +28,7 @@ interface DraggablePaletteItemProps {
   label: string;
   icon: string;
   description: string;
-  enableDragData?: boolean;
+  onAdd?: (type: DraggableNodeType) => void;
 }
 
 const DraggablePaletteItem: React.FC<DraggablePaletteItemProps> = ({
@@ -36,32 +36,24 @@ const DraggablePaletteItem: React.FC<DraggablePaletteItemProps> = ({
   label,
   icon,
   description,
-  enableDragData,
+  onAdd,
 }) => {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: `palette-${type}`,
-    data: { type, fromPalette: true },
+    data: { type, fromPalette: true, label },
   });
-
-  const handleDragStart = (e: React.DragEvent) => {
-    if (enableDragData) {
-      e.dataTransfer.setData('node-type', type);
-      e.dataTransfer.effectAllowed = 'copy';
-    }
-  };
 
   return (
     <div
       ref={setNodeRef}
       {...listeners}
       {...attributes}
-      draggable={enableDragData}
-      onDragStart={handleDragStart}
+      onClick={() => onAdd?.(type)}
       className={`
         group flex w-full max-w-full min-w-0 items-center gap-2.5 overflow-hidden p-2.5 rounded-lg border border-border 
-        bg-card hover:bg-accent cursor-grab active:cursor-grabbing active:scale-[0.985]
+        bg-card hover:bg-accent cursor-grab active:cursor-grabbing active:scale-[0.985] touch-none select-none
         transition-[transform,background-color,border-color,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]
-        ${isDragging ? 'opacity-50 ring-2 ring-primary' : ''}
+        ${isDragging ? 'opacity-40 ring-2 ring-primary' : ''}
       `}
     >
       <div className="flex items-center justify-center size-8 rounded-md bg-primary/10 text-primary shrink-0">
@@ -78,15 +70,16 @@ const DraggablePaletteItem: React.FC<DraggablePaletteItemProps> = ({
 
 interface ComponentPaletteProps {
   enableDragData?: boolean;
+  onAddNode?: (type: DraggableNodeType) => void;
 }
 
-export const ComponentPalette: React.FC<ComponentPaletteProps> = ({ enableDragData }) => {
+export const ComponentPalette: React.FC<ComponentPaletteProps> = ({ onAddNode }) => {
   return (
     <div className="h-full flex flex-col border-r border-border bg-card">
       <div className="p-4 border-b border-border">
         <h3 className="text-sm font-semibold">Components</h3>
         <p className="text-xs text-muted-foreground mt-1">
-          Drag components onto the canvas
+          Drag or click to add onto canvas
         </p>
       </div>
       <ScrollArea className="flex-1 min-h-0 w-full min-w-0">
@@ -98,7 +91,7 @@ export const ComponentPalette: React.FC<ComponentPaletteProps> = ({ enableDragDa
               label={item.label}
               icon={item.icon}
               description={item.description}
-              enableDragData={enableDragData}
+              onAdd={onAddNode}
             />
           ))}
         </div>

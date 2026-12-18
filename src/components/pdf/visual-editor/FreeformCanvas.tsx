@@ -1,4 +1,5 @@
 import React, { useRef, useState, useCallback, useMemo, useEffect } from 'react';
+import { useDroppable } from '@dnd-kit/core';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import type { PageOrientation, PageSize } from '@/lib/pdf/types';
 import { CanvasNode as CanvasNodeType, DraggableNodeType } from './types';
@@ -154,6 +155,16 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
   const viewportRef = useRef<HTMLDivElement>(null);
   const hasAutoFittedRef = useRef(false);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const { setNodeRef: setDropRef, isOver: isDndOver } = useDroppable({
+    id: 'freeform-canvas',
+  });
+  const setCombinedCanvasRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      canvasRef.current = node;
+      setDropRef(node);
+    },
+    [setDropRef]
+  );
   const [isDragOver, setIsDragOver] = useState(false);
   const [internalZoom, setInternalZoom] = useState(1);
   const [alignmentGuides, setAlignmentGuides] = useState<Guide[]>([]);
@@ -649,11 +660,14 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
 
             {/* Canvas with ruler offset */}
             <div
-              ref={canvasRef}
+              ref={setCombinedCanvasRef}
+              data-freeform-canvas
+              data-page-width={pageWidth}
+              data-page-height={pageHeight}
               className={`
                 relative paper-shadow rounded-md
                 transition-[box-shadow,outline-color] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] overflow-hidden
-                ${isDragOver ? 'ring-2 ring-primary' : ''}
+                ${isDragOver || isDndOver ? 'ring-2 ring-primary' : ''}
               `}
               style={{
                 width: pageWidth,
@@ -721,8 +735,8 @@ export const FreeformCanvas: React.FC<FreeformCanvasProps> = ({
               {nodes.length === 0 && (
                 <div
                   className={`
-                    absolute inset-0 flex flex-col items-center justify-center text-center p-6
-                    ${isDragOver ? 'bg-primary/5' : ''}
+                    absolute inset-0 flex flex-col items-center justify-center text-center p-6 pointer-events-none
+                    ${isDragOver || isDndOver ? 'bg-primary/5' : ''}
                   `}
                   style={{ zIndex: 2 }}
                 >
