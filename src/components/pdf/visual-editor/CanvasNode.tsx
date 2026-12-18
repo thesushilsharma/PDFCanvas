@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import dynamic from 'next/dynamic';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,11 @@ import {
   Group,
 } from 'lucide-react';
 import { CanvasNode as CanvasNodeType, DraggableNodeType } from './types';
-import RichTextEditor from './RichTextEditor';
+
+const RichTextEditor = dynamic(() => import('./RichTextEditor'), {
+  ssr: false,
+  loading: () => <div className="h-16 w-full rounded bg-muted animate-pulse" />,
+});
 
 const iconMap: Record<DraggableNodeType, React.ReactNode> = {
   text: <Type className="h-4 w-4" />,

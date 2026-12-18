@@ -15,11 +15,11 @@ import {
 export default async function Home() {
   'use cache';
   return (
-    <div className="flex min-h-screen flex-col bg-background text-foreground">
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
       {/* Hero Section */}
       <section className="relative flex flex-col items-center justify-center px-4 py-24 text-center md:py-32 overflow-hidden">
-        {/* Abstract Background Element */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -z-10 animate-pulse" />
+        {/* Subtle static ambient backdrop */}
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-primary/5 rounded-full blur-3xl -z-10 pointer-events-none" />
 
         <Badge variant="outline" className="mb-6 px-4 py-1 border-primary/20 bg-primary/5 text-primary text-sm font-medium backdrop-blur-sm animate-fade-in">
           Production-Grade PDF Generation

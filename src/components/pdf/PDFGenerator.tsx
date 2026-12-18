@@ -1,15 +1,43 @@
 "use client"
 
 import React, { useState, useCallback, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { templates, TemplateName } from '@/lib/pdf/templates';
 import { PDFDocumentNode, PDFDataContext } from '@/lib/pdf/types';
 import { downloadXML } from '@/lib/pdf/xml-export';
-import PDFPreview from './PDFPreview';
-import SchemaEditor from './SchemaEditor';
 import TemplateSelector from './TemplateSelector';
-import SaveLoadDialog from './SaveLoadDialog';
-import { VisualEditor } from './visual-editor';
 import { ThemeToggle } from '@/components/ThemeToggle';
+
+const EditorPaneFallback = () => (
+  <div className="h-full w-full flex items-center justify-center bg-background p-6">
+    <output className="block w-full max-w-md space-y-3" aria-busy="true" aria-label="Loading editor">
+      <div className="h-4 w-1/3 rounded bg-muted animate-pulse mx-auto" />
+      <div className="h-64 w-full rounded-xl border border-border bg-card animate-pulse" />
+    </output>
+  </div>
+);
+
+const PDFPreview = dynamic(() => import('./PDFPreview'), {
+  ssr: false,
+  loading: EditorPaneFallback,
+});
+
+const SchemaEditor = dynamic(() => import('./SchemaEditor'), {
+  ssr: false,
+  loading: EditorPaneFallback,
+});
+
+const VisualEditor = dynamic(
+  () => import('./visual-editor/VisualEditor').then((mod) => mod.VisualEditor),
+  {
+    ssr: false,
+    loading: EditorPaneFallback,
+  }
+);
+
+const SaveLoadDialog = dynamic(() => import('./SaveLoadDialog'), {
+  ssr: false,
+});
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
@@ -105,7 +133,7 @@ export const PDFGenerator: React.FC = () => {
 
   if (viewMode === 'templates') {
     return (
-      <div className="min-h-screen bg-background">
+      <div className="min-h-dvh bg-background">
         {/* Header */}
         <header className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-10">
           <div className="mx-auto w-full max-w-[1400px] px-8 py-4 flex items-center justify-between">
@@ -322,23 +350,27 @@ export const PDFGenerator: React.FC = () => {
         )}
       </div>
 
-      {/* Save/Load Dialogs */}
-      <SaveLoadDialog
-        open={saveDialogOpen}
-        onOpenChange={setSaveDialogOpen}
-        mode="save"
-        schema={schema}
-        data={data}
-        onLoad={handleLoadLayout}
-      />
-      <SaveLoadDialog
-        open={loadDialogOpen}
-        onOpenChange={setLoadDialogOpen}
-        mode="load"
-        schema={schema}
-        data={data}
-        onLoad={handleLoadLayout}
-      />
+      {/* Save/Load Dialogs (mounted only when opened to avoid eager loading) */}
+      {saveDialogOpen && (
+        <SaveLoadDialog
+          open={saveDialogOpen}
+          onOpenChange={setSaveDialogOpen}
+          mode="save"
+          schema={schema}
+          data={data}
+          onLoad={handleLoadLayout}
+        />
+      )}
+      {loadDialogOpen && (
+        <SaveLoadDialog
+          open={loadDialogOpen}
+          onOpenChange={setLoadDialogOpen}
+          mode="load"
+          schema={schema}
+          data={data}
+          onLoad={handleLoadLayout}
+        />
+      )}
     </div>
   );
 };

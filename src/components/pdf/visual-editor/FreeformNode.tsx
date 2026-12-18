@@ -1,4 +1,5 @@
 import React, { useRef, useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import CanvasContextMenu from './CanvasContextMenu';
@@ -18,8 +19,12 @@ import {
   Group,
 } from 'lucide-react';
 import { CanvasNode as CanvasNodeType, DraggableNodeType } from './types';
-import RichTextEditor from './RichTextEditor';
 import { snapToGrid, pixelsToMm } from './GridOverlay';
+
+const RichTextEditor = dynamic(() => import('./RichTextEditor'), {
+  ssr: false,
+  loading: () => <div className="h-16 w-full rounded bg-muted animate-pulse" />,
+});
 
 const iconMap: Record<DraggableNodeType, React.ReactNode> = {
   text: <Type className="h-4 w-4" />,
