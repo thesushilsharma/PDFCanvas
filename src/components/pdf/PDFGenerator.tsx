@@ -3,8 +3,9 @@
 import React, { useState, useCallback, useEffect } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
-import { templates, TemplateName } from '@/lib/pdf/templates';
-import { PDFDocumentNode, PDFDataContext } from '@/lib/pdf/types';
+import { templates, type TemplateName } from '@/lib/pdf/templates';
+import { loadLayout } from '@/lib/pdf/storage';
+import type { PDFDocumentNode, PDFDataContext } from '@/lib/pdf/types';
 import { downloadXML } from '@/lib/pdf/xml-export';
 import TemplateSelector from './TemplateSelector';
 import { ThemeToggle } from '@/components/ThemeToggle';
@@ -57,8 +58,9 @@ import {
 } from 'lucide-react';
 import { toast } from 'sonner';
 
-// Default blank document
-const blankDocument: PDFDocumentNode = {
+const VALID_EDITOR_TABS = new Set<EditorTab>(['dragdrop', 'visual', 'code']);
+
+const createBlankDocument = (): PDFDocumentNode => ({
   id: 'doc-1',
   type: 'document',
   title: 'New Document',
@@ -72,20 +74,27 @@ const blankDocument: PDFDocumentNode = {
       children: [],
     },
   ],
-};
+});
 
 export type ViewMode = 'templates' | 'editor';
 export type EditorTab = 'visual' | 'code' | 'dragdrop';
 
 export interface PDFGeneratorProps {
   initialTemplateId?: string;
+  initialTemplateTitle?: string;
+  initialSchema?: PDFDocumentNode;
+  initialData?: PDFDataContext;
   initialViewMode?: ViewMode;
 }
 
 export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
   initialTemplateId,
+  initialTemplateTitle,
+  initialSchema,
+  initialData,
   initialViewMode,
 }) => {
+  const isRouteMode = Boolean(initialTemplateId);
   const isBlank = initialTemplateId === 'blank';
   const initialValidTemplate = (initialTemplateId && initialTemplateId in templates)
     ? (initialTemplateId as TemplateName)
@@ -93,21 +102,22 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
 
   const [viewMode, setViewMode] = useState<ViewMode>(() => {
     if (initialViewMode) return initialViewMode;
-    if (initialValidTemplate || isBlank) return 'editor';
+    if (initialValidTemplate || isBlank || initialSchema) return 'editor';
     return 'templates';
   });
   const [editorTab, setEditorTab] = useState<EditorTab>('dragdrop');
   const [selectedTemplate, setSelectedTemplate] = useState<TemplateName | null>(initialValidTemplate);
+  const [documentLabel, setDocumentLabel] = useState<string | null>(
+    initialTemplateTitle ?? (initialValidTemplate ? templates[initialValidTemplate].name : null)
+  );
   const [schema, setSchema] = useState<PDFDocumentNode>(() => {
-    if (initialValidTemplate) {
-      return templates[initialValidTemplate].schema;
-    }
-    return blankDocument;
+    if (initialSchema) return initialSchema;
+    if (initialValidTemplate) return templates[initialValidTemplate].schema;
+    return createBlankDocument();
   });
   const [data, setData] = useState<PDFDataContext>(() => {
-    if (initialValidTemplate) {
-      return templates[initialValidTemplate].sampleData;
-    }
+    if (initialData) return initialData;
+    if (initialValidTemplate) return templates[initialValidTemplate].sampleData;
     return {};
   });
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -115,22 +125,55 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
   const [saveDialogOpen, setSaveDialogOpen] = useState(false);
   const [loadDialogOpen, setLoadDialogOpen] = useState(false);
 
-  // Sync state when navigating to a different template ID route
+  // Hydrate shareable URL query state (?tab=code|visual|dragdrop&split=1&layout=<id>)
   useEffect(() => {
-    if (!initialTemplateId) return;
-    if (initialTemplateId === 'blank') {
-      setSelectedTemplate(null);
-      setSchema(blankDocument);
-      setData({});
-      setViewMode('editor');
-    } else if (initialTemplateId in templates) {
-      const name = initialTemplateId as TemplateName;
-      setSelectedTemplate(name);
-      setSchema(templates[name].schema);
-      setData(templates[name].sampleData);
-      setViewMode('editor');
+    if (!isRouteMode) return;
+    const params = new URLSearchParams(window.location.search);
+    const tabParam = params.get('tab') as EditorTab | null;
+    if (tabParam && VALID_EDITOR_TABS.has(tabParam)) {
+      setEditorTab(tabParam);
     }
-  }, [initialTemplateId]);
+    const splitParam = params.get('split');
+    if (splitParam === '1' || splitParam === 'true') {
+      setSplitPreview(true);
+    }
+    const layoutParam = params.get('layout');
+    if (layoutParam) {
+      const saved = loadLayout(layoutParam);
+      if (saved) {
+        setSchema(saved.schema);
+        setData(saved.data);
+        setSelectedTemplate(null);
+        setDocumentLabel(saved.name);
+        setViewMode('editor');
+        toast.success(`Loaded "${saved.name}"`);
+      } else {
+        toast.error('Saved layout not found in this browser');
+      }
+    }
+  }, [isRouteMode]);
+
+  // Keep active tab and split preview synced in the URL without triggering server navigation
+  const syncUrlParams = useCallback((nextTab: EditorTab, nextSplit: boolean, layoutId?: string | null) => {
+    if (!isRouteMode) return;
+    const url = new URL(window.location.href);
+    if (nextTab === 'dragdrop') {
+      url.searchParams.delete('tab');
+    } else {
+      url.searchParams.set('tab', nextTab);
+    }
+    if (nextSplit) {
+      url.searchParams.set('split', '1');
+    } else {
+      url.searchParams.delete('split');
+    }
+    if (layoutId === null) {
+      url.searchParams.delete('layout');
+    } else if (layoutId) {
+      url.searchParams.set('layout', layoutId);
+    }
+    window.history.replaceState(null, '', `${url.pathname}${url.search}${url.hash}`);
+  }, [isRouteMode]);
 
   // Toggle split live preview with Cmd/Ctrl + \
   useEffect(() => {
@@ -138,16 +181,34 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
     const handleKeyDown = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === '\\') {
         e.preventDefault();
-        setSplitPreview((prev) => !prev);
+        setSplitPreview((prev) => {
+          const next = !prev;
+          syncUrlParams(editorTab, next);
+          return next;
+        });
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [viewMode]);
+  }, [viewMode, editorTab, syncUrlParams]);
+
+  const handleTabChange = useCallback((nextTab: EditorTab) => {
+    setEditorTab(nextTab);
+    syncUrlParams(nextTab, splitPreview);
+  }, [splitPreview, syncUrlParams]);
+
+  const handleToggleSplit = useCallback(() => {
+    setSplitPreview((prev) => {
+      const next = !prev;
+      syncUrlParams(editorTab, next);
+      return next;
+    });
+  }, [editorTab, syncUrlParams]);
 
   const handleSelectTemplate = useCallback((name: TemplateName) => {
     const template = templates[name];
     setSelectedTemplate(name);
+    setDocumentLabel(template.name);
     setSchema(template.schema);
     setData(template.sampleData);
     setViewMode('editor');
@@ -155,7 +216,8 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
 
   const handleCreateBlank = useCallback(() => {
     setSelectedTemplate(null);
-    setSchema(blankDocument);
+    setDocumentLabel('New Document');
+    setSchema(createBlankDocument());
     setData({});
     setViewMode('editor');
   }, []);
@@ -164,12 +226,16 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
     setViewMode('templates');
   }, []);
 
-  const handleLoadLayout = useCallback((loadedSchema: PDFDocumentNode, loadedData: PDFDataContext) => {
+  const handleLoadLayout = useCallback((loadedSchema: PDFDocumentNode, loadedData: PDFDataContext, layoutId?: string) => {
     setSchema(loadedSchema);
     setData(loadedData);
     setSelectedTemplate(null);
+    setDocumentLabel(loadedSchema.title || 'Saved Document');
     setViewMode('editor');
-  }, []);
+    if (layoutId) {
+      syncUrlParams(editorTab, splitPreview, layoutId);
+    }
+  }, [editorTab, splitPreview, syncUrlParams]);
 
   const handleExportXML = useCallback(() => {
     downloadXML(schema, data, `${schema.title || 'document'}.xml`, { format: 'ubl' });
@@ -253,7 +319,11 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
             size="sm" 
             className="h-9 px-3 gap-2"
             nativeButton={false}
-            render={<Link href="/templates" onClick={handleBackToTemplates} />}
+            render={
+              isRouteMode
+                ? <Link href="/templates" />
+                : <Link href="/templates" onClick={handleBackToTemplates} />
+            }
           >
             <ArrowLeft className="h-4 w-4" />
             Templates
@@ -262,12 +332,12 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
           <div className="flex items-center gap-2">
             <FileText className="h-4 w-4 text-muted-foreground" />
             <span className="text-sm font-medium whitespace-nowrap">
-              {selectedTemplate ? templates[selectedTemplate].name : 'New Document'}
+              {documentLabel || 'New Document'}
             </span>
           </div>
         </div>
 
-        <Tabs value={editorTab} onValueChange={(v) => setEditorTab(v as EditorTab)}>
+        <Tabs value={editorTab} onValueChange={(v) => handleTabChange(v as EditorTab)}>
           <TabsList className="h-8">
             <TabsTrigger value="dragdrop" className="flex-none text-xs gap-1.5 px-3">
               <MousePointer2 className="h-3.5 w-3.5" />
@@ -289,7 +359,7 @@ export const PDFGenerator: React.FC<PDFGeneratorProps> = ({
             <Button
               variant={splitPreview ? "secondary" : "ghost"}
               size="sm"
-              onClick={() => setSplitPreview((prev) => !prev)}
+              onClick={handleToggleSplit}
               className="h-8 px-2.5 gap-1.5"
               title="Toggle Split Preview (Ctrl+\)"
             >

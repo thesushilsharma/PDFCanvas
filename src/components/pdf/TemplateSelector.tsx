@@ -40,6 +40,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
         {/* Blank Template */}
         <Link
           href="/templates/blank"
+          prefetch={true}
           onClick={() => {
             if (onCreateBlank) onCreateBlank();
           }}
@@ -77,6 +78,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
           <Link
             key={key}
             href={`/templates/${key}`}
+            prefetch={true}
             onClick={() => {
               if (onSelectTemplate) onSelectTemplate(key as TemplateName);
             }}

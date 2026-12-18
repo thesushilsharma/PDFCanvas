@@ -38,7 +38,7 @@ interface SaveLoadDialogProps {
   mode: 'save' | 'load';
   schema: PDFDocumentNode;
   data: PDFDataContext;
-  onLoad: (schema: PDFDocumentNode, data: PDFDataContext) => void;
+  onLoad: (schema: PDFDocumentNode, data: PDFDataContext, layoutId?: string) => void;
 }
 
 export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
@@ -82,7 +82,7 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
 
     const layout = layouts.find((l) => l.id === selectedId);
     if (layout) {
-      onLoad(layout.schema, layout.data);
+      onLoad(layout.schema, layout.data, layout.id);
       toast.success(`Loaded "${layout.name}"`);
       onOpenChange(false);
     }
@@ -251,6 +251,7 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
                             variant="ghost"
                             size="icon"
                             className="h-7 w-7"
+                            aria-label={`Export ${layout.name} as JSON`}
                             onClick={(e) => handleExport(layout, e)}
                           >
                             <Download className="h-3.5 w-3.5" />
@@ -259,6 +260,7 @@ export const SaveLoadDialog: React.FC<SaveLoadDialogProps> = ({
                             variant="ghost"
                             size="icon"
                             className="h-7 w-7 text-destructive hover:text-destructive"
+                            aria-label={`Delete ${layout.name}`}
                             onClick={(e) => handleDelete(layout.id, e)}
                           >
                             <Trash2 className="h-3.5 w-3.5" />
