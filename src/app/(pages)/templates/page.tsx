@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import RecentDocuments from "@/components/pdf/RecentDocuments";
 import TemplateSelector from "@/components/pdf/TemplateSelector";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
@@ -53,6 +54,7 @@ export default function TemplatesPage() {
 
       {/* Main Content */}
       <main className="mx-auto w-full max-w-[1400px] px-8 py-8">
+        <RecentDocuments />
         <TemplateSelector />
 
         {/* Features Overview */}

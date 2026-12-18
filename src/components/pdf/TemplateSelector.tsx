@@ -2,7 +2,7 @@
 
 import type React from 'react';
 import Link from 'next/link';
-import { templates, type TemplateName } from '@/lib/pdf/templates';
+import { templateMetadata, type TemplateName } from '@/lib/pdf/template-metadata';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { buttonVariants } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
@@ -74,7 +74,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
         </Link>
 
         {/* Pre-built Templates */}
-        {Object.entries(templates).map(([key, template]) => (
+        {Object.entries(templateMetadata).map(([key, template]) => (
           <Link
             key={key}
             href={`/templates/${key}`}
