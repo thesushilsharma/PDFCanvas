@@ -76,22 +76,22 @@ const getPageTemplateStyle = (template?: PageTemplate): React.CSSProperties => {
           to bottom,
           transparent,
           transparent 23px,
-          hsl(var(--muted-foreground) / 0.15) 23px,
-          hsl(var(--muted-foreground) / 0.15) 24px
+          color-mix(in oklch, var(--muted-foreground) 15%, transparent) 23px,
+          color-mix(in oklch, var(--muted-foreground) 15%, transparent) 24px
         )`,
         backgroundSize: '100% 24px',
       };
     case 'grid':
       return {
         backgroundImage: `
-          linear-gradient(to right, hsl(var(--muted-foreground) / 0.12) 1px, transparent 1px),
-          linear-gradient(to bottom, hsl(var(--muted-foreground) / 0.12) 1px, transparent 1px)
+          linear-gradient(to right, color-mix(in oklch, var(--muted-foreground) 12%, transparent) 1px, transparent 1px),
+          linear-gradient(to bottom, color-mix(in oklch, var(--muted-foreground) 12%, transparent) 1px, transparent 1px)
         `,
         backgroundSize: '18.9px 18.9px', // 5mm grid at 96 DPI
       };
     case 'dotgrid':
       return {
-        backgroundImage: `radial-gradient(circle, hsl(var(--muted-foreground) / 0.25) 1px, transparent 1px)`,
+        backgroundImage: `radial-gradient(circle, color-mix(in oklch, var(--muted-foreground) 25%, transparent) 1px, transparent 1px)`,
         backgroundSize: '18.9px 18.9px', // 5mm grid at 96 DPI
       };
     default:

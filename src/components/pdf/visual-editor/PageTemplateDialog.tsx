@@ -57,8 +57,8 @@ const templates: PageTemplateOption[] = [
         className="w-full h-full bg-white rounded border border-border"
         style={{
           backgroundImage: `
-            linear-gradient(to right, hsl(var(--muted-foreground) / 0.15) 1px, transparent 1px),
-            linear-gradient(to bottom, hsl(var(--muted-foreground) / 0.15) 1px, transparent 1px)
+            linear-gradient(to right, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 1px, transparent 1px),
+            linear-gradient(to bottom, color-mix(in oklch, var(--muted-foreground) 15%, transparent) 1px, transparent 1px)
           `,
           backgroundSize: '10px 10px',
         }}
@@ -74,7 +74,7 @@ const templates: PageTemplateOption[] = [
       <div 
         className="w-full h-full bg-white rounded border border-border"
         style={{
-          backgroundImage: `radial-gradient(circle, hsl(var(--muted-foreground) / 0.3) 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle, color-mix(in oklch, var(--muted-foreground) 30%, transparent) 1px, transparent 1px)`,
           backgroundSize: '10px 10px',
         }}
       />

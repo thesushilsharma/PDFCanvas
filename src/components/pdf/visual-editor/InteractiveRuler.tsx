@@ -234,8 +234,8 @@ export const GuideLine: React.FC<GuideLineProps> = ({
       style={{
         [isHorizontal ? 'top' : 'left']: guide.position,
         [isHorizontal ? 'width' : 'height']: isHorizontal ? canvasWidth : canvasHeight,
-        background: 'hsl(var(--primary) / 0.6)',
-        boxShadow: '0 0 2px hsl(var(--primary) / 0.4)',
+        background: 'color-mix(in oklch, var(--primary) 60%, transparent)',
+        boxShadow: '0 0 2px color-mix(in oklch, var(--primary) 40%, transparent)',
       }}
     >
       {/* Dashed pattern */}
@@ -247,8 +247,8 @@ export const GuideLine: React.FC<GuideLineProps> = ({
         style={{
           background: `repeating-linear-gradient(
             ${isHorizontal ? '90deg' : '180deg'},
-            hsl(var(--primary)),
-            hsl(var(--primary)) 4px,
+            var(--primary),
+            var(--primary) 4px,
             transparent 4px,
             transparent 8px
           )`,

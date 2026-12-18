@@ -96,17 +96,18 @@ export const PDFPreview: React.FC<PDFPreviewProps> = ({
       </div>
 
       {/* Preview Area */}
-      <div className="flex-1 overflow-auto preview-container">
-        <div 
-          style={{ 
-            transform: `scale(${zoom / 100})`, 
+      <div className="flex-1 min-h-0 overflow-auto preview-container">
+        <div
+          className="shrink-0"
+          style={{
+            transform: `scale(${zoom / 100})`,
             transformOrigin: 'top center',
-            transition: 'transform 0.2s ease'
+            transition: 'transform 0.2s ease',
           }}
         >
-          <PDFViewer 
+          <PDFViewer
             key={refreshKey}
-            width={595} 
+            width={595}
             height={842}
             showToolbar={false}
             className="rounded-lg shadow-2xl border border-border"

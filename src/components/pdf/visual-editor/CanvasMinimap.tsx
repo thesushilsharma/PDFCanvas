@@ -76,23 +76,23 @@ export const CanvasMinimap: React.FC<CanvasMinimapProps> = ({
 
   // Get color for node type
   const getNodeColor = (type: string, isSelected: boolean) => {
-    if (isSelected) return 'hsl(var(--primary))';
+    if (isSelected) return 'var(--primary)';
     
     switch (type) {
       case 'heading':
-        return 'hsl(var(--primary) / 0.7)';
+        return 'color-mix(in oklch, var(--primary) 70%, transparent)';
       case 'text':
-        return 'hsl(var(--muted-foreground) / 0.6)';
+        return 'color-mix(in oklch, var(--muted-foreground) 60%, transparent)';
       case 'image':
         return 'hsl(220 70% 50% / 0.6)';
       case 'table':
         return 'hsl(150 60% 40% / 0.6)';
       case 'divider':
-        return 'hsl(var(--border))';
+        return 'var(--border)';
       case 'group':
         return 'hsl(280 60% 50% / 0.5)';
       default:
-        return 'hsl(var(--muted-foreground) / 0.4)';
+        return 'color-mix(in oklch, var(--muted-foreground) 40%, transparent)';
     }
   };
 
@@ -122,8 +122,8 @@ export const CanvasMinimap: React.FC<CanvasMinimapProps> = ({
           className="absolute inset-0 opacity-20"
           style={{
             backgroundImage: `
-              linear-gradient(to right, hsl(var(--border)) 1px, transparent 1px),
-              linear-gradient(to bottom, hsl(var(--border)) 1px, transparent 1px)
+              linear-gradient(to right, var(--border) 1px, transparent 1px),
+              linear-gradient(to bottom, var(--border) 1px, transparent 1px)
             `,
             backgroundSize: `${20 * scaleX}px ${20 * scaleY}px`,
           }}

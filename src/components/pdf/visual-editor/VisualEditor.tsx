@@ -1238,14 +1238,14 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
         <div className="flex-1 overflow-hidden">
           <ResizablePanelGroup direction="horizontal">
             {/* Component Palette */}
-            <ResizablePanel defaultSize={20} minSize={15} maxSize={30}>
+            <ResizablePanel defaultSize="20%" minSize="15%" maxSize="30%">
               <ComponentPalette enableDragData={canvasMode === 'freeform'} />
             </ResizablePanel>
 
             <ResizableHandle withHandle />
 
             {/* Canvas */}
-            <ResizablePanel defaultSize={55} minSize={40}>
+            <ResizablePanel defaultSize="55%" minSize="35%">
               {canvasMode === 'flow' ? (
                 <EditorCanvas
                   nodes={nodes}
@@ -1288,9 +1288,9 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
             <ResizableHandle withHandle />
 
             {/* Properties & Panels */}
-            <ResizablePanel defaultSize={25} minSize={20} maxSize={35}>
+            <ResizablePanel defaultSize="25%" minSize="20%" maxSize="35%">
               <ResizablePanelGroup direction="vertical">
-                <ResizablePanel defaultSize={showHistoryPanel || showStylePresets ? 60 : 100}>
+                <ResizablePanel defaultSize={showHistoryPanel || showStylePresets ? "60%" : "100%"}>
                   <PropertiesPanel
                     selectedNode={selectedNode}
                     onUpdateNode={handleUpdateNode}
@@ -1301,7 +1301,7 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 {showHistoryPanel && (
                   <>
                     <ResizableHandle />
-                    <ResizablePanel defaultSize={40} minSize={20}>
+                    <ResizablePanel defaultSize="40%" minSize="20%">
                       <HistoryPanel
                         past={undoRedoHistory.past}
                         present={undoRedoHistory.present}
@@ -1316,7 +1316,7 @@ export const VisualEditor: React.FC<VisualEditorProps> = ({
                 {showStylePresets && (
                   <>
                     <ResizableHandle />
-                    <ResizablePanel defaultSize={40} minSize={20}>
+                    <ResizablePanel defaultSize="40%" minSize="20%">
                       <StylePresetsPanel
                         presets={stylePresets}
                         selectedNode={selectedNode}

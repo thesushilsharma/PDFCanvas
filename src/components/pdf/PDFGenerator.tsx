@@ -155,7 +155,7 @@ export const PDFGenerator: React.FC = () => {
   }
 
   return (
-    <div className="h-screen flex flex-col bg-background">
+    <div className="h-dvh flex flex-col bg-background">
       {/* Editor Header */}
       <header className="h-14 border-b border-border bg-card/80 backdrop-blur-sm flex items-center justify-between px-4">
         <div className="flex items-center gap-4">
@@ -211,11 +211,11 @@ export const PDFGenerator: React.FC = () => {
       </header>
 
       {/* Editor Content */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 min-h-0 overflow-hidden">
         {editorTab === 'dragdrop' ? (
           <ResizablePanelGroup direction="horizontal">
             {/* Visual Editor */}
-            <ResizablePanel defaultSize={60} minSize={40}>
+            <ResizablePanel defaultSize="60%" minSize="40%">
               <VisualEditor
                 schema={schema}
                 onSchemaChange={setSchema}
@@ -225,7 +225,7 @@ export const PDFGenerator: React.FC = () => {
             <ResizableHandle withHandle />
 
             {/* Preview */}
-            <ResizablePanel defaultSize={40} minSize={25}>
+            <ResizablePanel defaultSize="40%" minSize="25%">
               <PDFPreview
                 schema={schema}
                 data={data}
@@ -237,9 +237,9 @@ export const PDFGenerator: React.FC = () => {
           <ResizablePanelGroup direction="horizontal">
             {/* Sidebar */}
             <ResizablePanel 
-              defaultSize={30} 
-              minSize={sidebarCollapsed ? 3 : 20} 
-              maxSize={sidebarCollapsed ? 3 : 50}
+              defaultSize={sidebarCollapsed ? "4%" : "30%"}
+              minSize={sidebarCollapsed ? "3%" : "20%"}
+              maxSize={sidebarCollapsed ? "5%" : "50%"}
               className="relative"
             >
               {sidebarCollapsed ? (
@@ -276,7 +276,7 @@ export const PDFGenerator: React.FC = () => {
             <ResizableHandle withHandle />
 
             {/* Preview */}
-            <ResizablePanel defaultSize={70} minSize={40}>
+            <ResizablePanel defaultSize="70%" minSize="40%">
               <PDFPreview
                 schema={schema}
                 data={data}

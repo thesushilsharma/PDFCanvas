@@ -1,5 +1,12 @@
 {
   "skills": {
+    "cra-to-next-migration": {
+      "commit": "a9bdb175792cbb7cf816732790e8020d3c8e2370",
+      "computedHash": "edd0aac2dc629e68edabcfca99819936fecefa830d20bf1344298d4fa6ee7177",
+      "skillPath": "cra-to-next-migration/SKILL.md",
+      "source": "vercel-labs/migration-skills",
+      "sourceType": "github"
+    },
     "migrate-radix-to-base": {
       "commit": "b37b8de86abf8da35698ac8a0249118959330ed6",
       "computedHash": "7644de21e9aa533904def58c30f809ae6574c3cabc6396ab8b03dee751e8ffbe",

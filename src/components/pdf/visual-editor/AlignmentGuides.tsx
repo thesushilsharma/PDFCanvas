@@ -81,8 +81,8 @@ export const AlignmentGuides: React.FC<AlignmentGuidesProps> = ({
                 className="absolute inset-0"
                 style={{
                   background: guide.type === 'vertical'
-                    ? 'repeating-linear-gradient(to bottom, transparent, transparent 3px, hsl(var(--primary)) 3px, hsl(var(--primary)) 6px)'
-                    : 'repeating-linear-gradient(to right, transparent, transparent 3px, hsl(var(--primary)) 3px, hsl(var(--primary)) 6px)',
+                    ? 'repeating-linear-gradient(to bottom, transparent, transparent 3px, var(--primary) 3px, var(--primary) 6px)'
+                    : 'repeating-linear-gradient(to right, transparent, transparent 3px, var(--primary) 3px, var(--primary) 6px)',
                 }}
               />
             )}
@@ -223,8 +223,8 @@ export const AlignmentGuides: React.FC<AlignmentGuidesProps> = ({
               className="absolute inset-0"
               style={{
                 background: isVertical
-                  ? 'repeating-linear-gradient(to bottom, hsl(var(--primary)), hsl(var(--primary)) 4px, transparent 4px, transparent 8px)'
-                  : 'repeating-linear-gradient(to right, hsl(var(--primary)), hsl(var(--primary)) 4px, transparent 4px, transparent 8px)',
+                  ? 'repeating-linear-gradient(to bottom, var(--primary), var(--primary) 4px, transparent 4px, transparent 8px)'
+                  : 'repeating-linear-gradient(to right, var(--primary), var(--primary) 4px, transparent 4px, transparent 8px)',
                 opacity: 0.8,
               }}
             />

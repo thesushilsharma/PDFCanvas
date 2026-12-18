@@ -42,7 +42,7 @@ export const GridOverlay: React.FC<GridOverlayProps> = ({
             <path
               d={`M ${gridPixels} 0 L 0 0 0 ${gridPixels}`}
               fill="none"
-              stroke="hsl(var(--border))"
+              stroke="var(--border)"
               strokeWidth="0.5"
               opacity="0.5"
             />
@@ -57,7 +57,7 @@ export const GridOverlay: React.FC<GridOverlayProps> = ({
             <path
               d={`M ${gridPixels * 2} 0 L 0 0 0 ${gridPixels * 2}`}
               fill="none"
-              stroke="hsl(var(--primary))"
+              stroke="var(--primary)"
               strokeWidth="0.5"
               opacity="0.3"
             />

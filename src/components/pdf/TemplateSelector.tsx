@@ -1,7 +1,8 @@
 import React from 'react';
 import { templates, TemplateName } from '@/lib/pdf/templates';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { buttonVariants } from '@/components/ui/button';
+import { cn } from '@/lib/utils';
 import { FileText, BarChart3, Plus } from 'lucide-react';
 
 interface TemplateSelectorProps {
@@ -86,13 +87,17 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({
                 </CardDescription>
               </CardHeader>
               <CardContent className="pt-0">
-                <Button
-                  variant={selectedTemplate === key ? 'default' : 'outline'}
-                  size="sm"
-                  className="w-full pointer-events-none"
+                <div
+                  className={cn(
+                    buttonVariants({
+                      variant: selectedTemplate === key ? 'default' : 'outline',
+                      size: 'sm',
+                    }),
+                    'w-full pointer-events-none'
+                  )}
                 >
                   {selectedTemplate === key ? 'Selected' : 'Use Template'}
-                </Button>
+                </div>
               </CardContent>
             </Card>
           </button>
